@@ -12,7 +12,7 @@ using Point=System.Drawing.Point;
 
 [assembly: System.Reflection.AssemblyTitle("划词翻译")]
 [assembly: System.Reflection.AssemblyDescription("本机离线划词翻译")]
-[assembly: System.Reflection.AssemblyVersion("1.9.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.9.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace HuanYi {

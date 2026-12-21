@@ -5,13 +5,13 @@
 <p align="center">Windows 离线划词翻译、截图 OCR 与截图标注。选中文字，松开鼠标即可查看简体中文。</p>
 <p align="center"><strong>数据只在本机处理。划词、截图、文字识别和翻译均离线完成，HuanYi 不上传原文、图片或译文。</strong></p>
 <p align="center">
-  <img src="docs/assets/version.svg" alt="v1.9.0">
+  <img src="docs/assets/version.svg" alt="v1.9.1">
   <img src="docs/assets/platform.svg" alt="Windows x64">
   <img src="docs/assets/license.svg" alt="Source available · MIT + Commons Clause 1.0">
 </p>
 <p align="center"><a href="README.md">简体中文</a> · <a href="docs/README.en.md">English</a> · <a href="docs/README.ar.md">العربية</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.pt-BR.md">Português (Brasil)</a></p>
 
-**[下载独立 EXE](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-win-x64.exe)**　·　[完整 ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-win-x64.zip)　·　[源码 ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-source.zip)　·　[SHA-256 校验](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/SHA256SUMS.txt)　·　[版本说明](CHANGELOG.md)
+**[下载独立 EXE](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-win-x64.exe)**　·　[完整 ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-win-x64.zip)　·　[源码 ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-source.zip)　·　[SHA-256 校验](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/SHA256SUMS.txt)　·　[版本说明](CHANGELOG.md)
 
 在浏览器、聊天软件和文档中拖选文字，HuanYi 会在本机识别语种并显示中文。浮窗可以拖动、固定，也可以展开原文核对。遇到图片、扫描件或无法直接选择的网页文字，可以框选屏幕区域。
 
@@ -114,8 +114,8 @@
 
 适用于 Windows 10 1809 及以上或 Windows 11 的 x64 环境。需要 .NET Framework 4.8 和兼容的 Microsoft Visual C++ x64 运行库。翻译使用 CPU，无需独立显卡、账号或云端 API。程序包包含约 1.47 GB 的模型，建议为下载和解压合计预留至少 4 GB 磁盘空间。
 
-1. 从 [Releases](https://github.com/JackLumo/huanyi-translator/releases) 选择独立 EXE 或完整 ZIP。**文件未数字签名**，请比对 SHA256SUMS.txt 中同名文件的值。可用 PowerShell 执行 `Get-FileHash .\HuanYi-1.9.0-win-x64.exe -Algorithm SHA256`。
-2. **独立 EXE** 直接运行，首次解压至 `%LOCALAPPDATA%\HuanYi\1.9.0`。**完整 ZIP** 先解压到新的可写目录，再运行 `HuanYi.exe`。不要单独移动目录内的小程序。
+1. 从 [Releases](https://github.com/JackLumo/huanyi-translator/releases) 选择独立 EXE 或完整 ZIP。**文件未数字签名**，请比对 SHA256SUMS.txt 中同名文件的值。可用 PowerShell 执行 `Get-FileHash .\HuanYi-1.9.1-win-x64.exe -Algorithm SHA256`。
+2. **独立 EXE** 直接运行，首次解压至 `%LOCALAPPDATA%\HuanYi\1.9.1`。**完整 ZIP** 先解压到新的可写目录，再运行 `HuanYi.exe`。不要单独移动目录内的小程序。
 3. 等待本机组件校验与模型加载。单击任务栏通知区域的「译」试译，右击可暂停、恢复、重新跟随鼠标或退出。拖动浮窗标题栏可固定位置，单击图钉可恢复跟随。
 4. 右击「译」，勾选「登录时自动启动」即可在当前 Windows 账号登录时进入托盘。关闭浮窗或截图窗口不会退出程序。选择「退出」后，需手动打开或等下次登录。
 

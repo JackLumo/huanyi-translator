@@ -16,6 +16,8 @@ namespace HuanYi {
         internal sealed class Sample {
             internal byte[] Mask;
             internal int Width,Height,Scale;
+            // Pixels per original pixel for the selection mask and detector crops.
+            internal int GlyphScale;
             internal bool Single;
             internal string Read(Func<bool> stale) {
                 if(stale())return null;
@@ -189,7 +191,7 @@ namespace HuanYi {
                 }
                 if(ink<7 || ink<area/75 || ink>area*0.56)continue;
                 if(stale())return null;
-                return new Sample{Mask=mask,Width=ow,Height=oh,Single=single};
+                return new Sample{Mask=mask,Width=ow,Height=oh,GlyphScale=scale,Single=single};
             }
             return null;
         }

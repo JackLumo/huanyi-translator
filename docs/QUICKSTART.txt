@@ -1,8 +1,8 @@
-划词翻译 HuanYi 1.9.0
+划词翻译 HuanYi 1.9.1
 Windows 10 版本 1809 及更新版本 / Windows 11，x64
 
 完整 ZIP 请先解压到可写的新文件夹，再双击 HuanYi.exe。请保留同级的“离线组件”目录。
-独立 EXE 自带相同组件，首次打开会在 %LOCALAPPDATA%\HuanYi\1.9.0 下校验并解压。
+独立 EXE 自带相同组件，首次打开会在 %LOCALAPPDATA%\HuanYi\1.9.1 下校验并解压。
 本版本未数字签名。请先与正式发布页的 SHA256SUMS.txt 比对。不要关闭安全防护。
 
 快速使用

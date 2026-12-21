@@ -5,13 +5,13 @@
 <p align="center">Selecciona texto para traducirlo al chino simplificado. También puedes extraer texto de la pantalla y anotar capturas sin salir de tu equipo.</p>
 <p align="center"><strong>Tus datos se procesan solo en este equipo. HuanYi funciona sin conexión al seleccionar texto, capturar la pantalla, reconocer caracteres y traducir. No sube textos, imágenes ni traducciones.</strong></p>
 <p align="center">
-  <img src="assets/version.svg" alt="v1.9.0">
+  <img src="assets/version.svg" alt="v1.9.1">
   <img src="assets/platform.svg" alt="Windows x64">
   <img src="assets/license.svg" alt="Source available · MIT + Commons Clause 1.0">
 </p>
 <p align="center"><a href="../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-**[Descargar el EXE independiente](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-win-x64.exe)** · [ZIP completo](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-win-x64.zip) · [Código fuente](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-source.zip) · [SHA-256](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/SHA256SUMS.txt) · [Novedades](../CHANGELOG.md)
+**[Descargar el EXE independiente](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-win-x64.exe)** · [ZIP completo](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-win-x64.zip) · [Código fuente](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-source.zip) · [SHA-256](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/SHA256SUMS.txt) · [Novedades](../CHANGELOG.md)
 
 Selecciona una frase en el navegador, en un chat o en un documento. Al soltar el botón del ratón, una ventana flotante muestra el idioma detectado y la traducción al chino. Para leer texto de una imagen o un documento escaneado, delimita una zona de la pantalla. El reconocimiento y la traducción se ejecutan en la CPU de tu equipo, sin cuenta ni servicios en la nube.
 
@@ -106,8 +106,8 @@ Haz clic en 译 en el área de notificación y después en 更改 (Cambiar) en l
 
 Necesitas Windows 10 versión 1809 o posterior, o Windows 11, en un equipo x64 con .NET Framework 4.8 y un [entorno de ejecución de Visual C++ x64](https://learn.microsoft.com/es-es/cpp/windows/latest-supported-vc-redist) compatible. El modelo ocupa unos 1,47 GB. Reserva al menos 4 GB para la descarga y la extracción.
 
-1. Elige un paquete en [Versiones](https://github.com/JackLumo/huanyi-translator/releases). **Los ejecutables no tienen firma digital.** En PowerShell, ejecuta `Get-FileHash .\HuanYi-1.9.0-win-x64.exe -Algorithm SHA256` y compara el resultado con la entrada correspondiente en SHA256SUMS.txt. Si elegiste el ZIP, cambia el nombre del archivo.
-2. El EXE independiente se extrae la primera vez en `%LOCALAPPDATA%\HuanYi\1.9.0`. Si usas el ZIP, extrae todo en una carpeta nueva con permisos de escritura y abre `HuanYi.exe` sin separarlo de `离线组件`.
+1. Elige un paquete en [Versiones](https://github.com/JackLumo/huanyi-translator/releases). **Los ejecutables no tienen firma digital.** En PowerShell, ejecuta `Get-FileHash .\HuanYi-1.9.1-win-x64.exe -Algorithm SHA256` y compara el resultado con la entrada correspondiente en SHA256SUMS.txt. Si elegiste el ZIP, cambia el nombre del archivo.
+2. El EXE independiente se extrae la primera vez en `%LOCALAPPDATA%\HuanYi\1.9.1`. Si usas el ZIP, extrae todo en una carpeta nueva con permisos de escritura y abre `HuanYi.exe` sin separarlo de `离线组件`.
 3. Espera a que se carguen los componentes. Haz clic en 译 en el área de notificación para probar los ejemplos. Con el botón derecho puedes pausar, reanudar, capturar o salir. Arrastra la barra de título de la ventana flotante para fijarla y pulsa la chincheta para que vuelva a seguir al puntero.
 4. Haz clic con el botón derecho en 译 y activa 登录时自动启动 para iniciar el programa en la bandeja al entrar en tu cuenta de Windows. Cerrar una ventana flotante o el editor no cierra la aplicación. Si eliges 退出, tendrás que abrirla de nuevo o esperar al próximo inicio de sesión.
 

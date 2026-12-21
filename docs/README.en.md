@@ -5,13 +5,13 @@
 <p align="center">Select text to translate it into Simplified Chinese. Capture a region to read, translate or annotate it locally.</p>
 <p align="center"><strong>Your data stays on this PC. HuanYi processes selections, screenshots, OCR and translations offline. It does not upload text, images or translations.</strong></p>
 <p align="center">
-  <img src="assets/version.svg" alt="v1.9.0">
+  <img src="assets/version.svg" alt="v1.9.1">
   <img src="assets/platform.svg" alt="Windows x64">
   <img src="assets/license.svg" alt="Source available · MIT + Commons Clause 1.0">
 </p>
 <p align="center"><a href="../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-**[Download the standalone EXE](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-win-x64.exe)** · [Portable ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-win-x64.zip) · [Source ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/HuanYi-1.9.0-source.zip) · [SHA-256](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.0/SHA256SUMS.txt) · [Release notes](../CHANGELOG.md)
+**[Download the standalone EXE](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-win-x64.exe)** · [Portable ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-win-x64.zip) · [Source ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-source.zip) · [SHA-256](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/SHA256SUMS.txt) · [Release notes](../CHANGELOG.md)
 
 Select a sentence in a browser, chat or document and release the mouse. A movable window shows the detected language and a Chinese translation. If the text is part of an image, select an area of the screen instead. Recognition and translation run on your CPU without an account or cloud API.
 
@@ -106,8 +106,8 @@ Click 译 in the system tray, then 更改 (Change) on the relevant card. Choose 
 
 Use Windows 10 version 1809 or later, or Windows 11, on x64 with .NET Framework 4.8 and a compatible [Visual C++ x64 runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Allow at least 4 GB of free disk space for a download and its extracted files. The model alone is about 1.47 GB.
 
-1. Choose one Windows package from [Releases](https://github.com/JackLumo/huanyi-translator/releases). **The executables are unsigned.** Compare the matching entry in SHA256SUMS.txt with the result of `Get-FileHash .\HuanYi-1.9.0-win-x64.exe -Algorithm SHA256` in PowerShell. Change the filename if you chose the ZIP.
-2. Run the standalone EXE to unpack under `%LOCALAPPDATA%\HuanYi\1.9.0`. Alternatively, extract the ZIP to a new writable folder and run `HuanYi.exe` next to `离线组件`.
+1. Choose one Windows package from [Releases](https://github.com/JackLumo/huanyi-translator/releases). **The executables are unsigned.** Compare the matching entry in SHA256SUMS.txt with the result of `Get-FileHash .\HuanYi-1.9.1-win-x64.exe -Algorithm SHA256` in PowerShell. Change the filename if you chose the ZIP.
+2. Run the standalone EXE to unpack under `%LOCALAPPDATA%\HuanYi\1.9.1`. Alternatively, extract the ZIP to a new writable folder and run `HuanYi.exe` next to `离线组件`.
 3. Wait for the local components to load. Click 译 in the notification area to try an example. Right-click to pause, resume, capture or quit. Drag the translation window by its header to pin it. Click the pin to follow the pointer again.
 4. Right-click 译 and check 登录时自动启动 to start in the tray when you sign in to this Windows account. Closing a popup or the editor leaves the app running. Choosing 退出 exits until you open the app again or sign in next time.
 

@@ -51,6 +51,7 @@ HuanYi 是 Windows x64 的 C# 桌面程序，使用 .NET Framework 4.8、WPF 和
 | `TextDetector.cs` | 在复杂界面中检测文字块，按行排序并适应各自背景 |
 | `LineReader.cs` | 将单行模型输出解码为字符、位置和置信度 |
 | `ScriptSpans.cs` | 依据字距与置信度对疑似漏读的混合文字局部重识别 |
+| `SmallGlyphs.cs` | 在原始像素上核对日文半浊点与韩文数字前的空格，低置信度的短假名词可局部复读 |
 
 ## 标注与剪贴板
 
@@ -81,6 +82,7 @@ HuanYi 是 Windows x64 的 C# 桌面程序，使用 .NET Framework 4.8、WPF 和
 | `tools/Package.ps1`、`package.py`、`files.txt` | 分发文件构建入口、打包逻辑和源码白名单 |
 | `tools/Launcher.cs` | 验证、解包并运行独立 EXE 的离线启动器 |
 | `tests/Tests.cs`、`RecognitionTests.cs` | 测试入口、翻译质量检查和模拟界面识别 |
+| `tests/SmallGlyphTests.cs` | 不同缩放倍率下的日文半浊点、相似笔画与韩文数字间距测试 |
 | `tests/MarkupTests.cs`、`EditorTests.cs` | 标注几何、像素、缩放、输入和编辑动作 |
 | `tests/ShortcutTests.cs` | 改键、冲突、注册重试与配置读写测试 |
 | `tests/CaptureTests.cs` | 预览、隐私模式、像素对比、文字输入与 Esc 复制测试 |

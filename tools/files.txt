@@ -79,6 +79,7 @@ src/ScreenshotEditor.cs
 src/ScriptSpans.cs
 src/Selection.cs
 src/ShortcutPanel.cs
+src/SmallGlyphs.cs
 src/TextDetector.cs
 src/Translation.cs
 src/Trial.cs
@@ -91,6 +92,7 @@ tests/MarkupTests.cs
 tests/PopupTests.cs
 tests/RecognitionTests.cs
 tests/ShortcutTests.cs
+tests/SmallGlyphTests.cs
 tests/StartupTests.cs
 tests/Tests.cs
 tools/Build.ps1

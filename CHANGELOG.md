@@ -1,5 +1,13 @@
 # 版本记录 · Release notes
 
+## [v1.9.1](https://github.com/JackLumo/huanyi-translator/releases/tag/v1.9.1)
+
+- 改善小字号日文识别。用原图中的笔画区分「ペ」与「ベ」等相似字符，对置信度较低的短假名词再次识别。
+- 依据实际字距，减少「멤버 125명」等韩文标签中数字前的空格丢失。
+- 补充不同缩放倍率下的相似笔画、连写数字和空格测试。快捷键、截图复制时机和隐私模式保持不变。
+
+This patch improves recognition of small Japanese kana and spacing before numbers in Korean labels. It uses the existing local models and keeps the same shortcuts and clipboard behaviour.
+
 ## [v1.9.0](https://github.com/JackLumo/huanyi-translator/releases/tag/v1.9.0)
 
 - Alt + A 框选后自动复制，右下角显示预览。悬停查看原始像素，点击才打开编辑器。编辑器优先按 100% 或整数倍显示，支持箭头、矩形、文字和马赛克。

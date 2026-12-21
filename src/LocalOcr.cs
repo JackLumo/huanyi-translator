@@ -76,6 +76,7 @@ namespace HuanYi {
         }
         static string Line(Highlight.Sample image,Rectangle row,Func<bool> stop) {
             var primary=Run("line",image,row,stop);
+            RefineKana(image,row,primary,stop);
             string text=primary.Text;
             bool cjk=text.Any(Pick.Han);
             bool shortRead=Density(text,row)<.48 || Letters(text)==0;
@@ -85,7 +86,7 @@ namespace HuanYi {
                 if(fixedText!=text)return fixedText;
             }else if(ko.Text.Any(Hangul) && ko.Score>.68 &&
                 (shortRead || ko.Score>primary.Score-.028 && ko.Text.Count(Hangul)>=2 || ko.Score>=.94 && primary.Score<.91))
-                return ko.Text;
+                return KoreanSpacing(image,row,ko);
             if(!cjk && text.Any(c=>c<0x0250 && Char.IsLetter(c))) {
                 var vi=Refined("viet",image,row,stop);
                 if(Viet(vi.Text) && Known(vi.Text) && vi.Score>.70 && SameDigits(text,vi.Text))return vi.Text;

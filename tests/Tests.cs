@@ -23,6 +23,7 @@ namespace HuanYi {
             StartupTests.Run(Check);
             ShortcutTests.Run(Check);
             CaptureTests.Run(Check);
+            SmallGlyphTests.Run(Check);
             PopupTests.Run(Check);
             DeferredImageTests.Run(Check);
             Check(Pick.Prepare("",false)==null,"empty");

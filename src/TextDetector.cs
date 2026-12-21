@@ -115,7 +115,7 @@ namespace HuanYi {
                 if(total>=limit)break;
             }
             if(contrast<18)return null;
-            var local=new Highlight.Sample{Width=w,Height=h,Mask=new byte[w*h],Single=true};
+            var local=new Highlight.Sample{Width=w,Height=h,Mask=new byte[w*h],GlyphScale=image.Scale,Single=true};
             for(int y=0;y<h;y++)for(int x=0;x<w;x++) {
                 int delta=bg-image.Mask[(y+box.Top)*image.Width+x+box.Left];
                 if(invert)delta=-delta;
