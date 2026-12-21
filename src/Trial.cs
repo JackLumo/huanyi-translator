@@ -7,7 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 
 namespace HuanYi {
-    internal sealed class Trial : Window {
+    internal sealed partial class Trial : Window {
         internal event Action Toggle;
         internal event Action<CaptureMode> Capture;
         readonly Brush dark=Popup.ColorOf("#163336"), teal=Popup.ColorOf("#087864"), gray=Popup.ColorOf("#4F686B");
@@ -25,7 +25,8 @@ namespace HuanYi {
             Background=background;UseLayoutRounding=true;SnapsToDevicePixels=true;
             TextOptions.SetTextFormattingMode(this,TextFormattingMode.Display);
             var panel=new StackPanel {Margin=new Thickness(21,20,21,18)};
-            Content=panel;
+            Content=new ScrollViewer {Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,MaxHeight=Math.Max(280,SystemParameters.WorkArea.Height-52)};
             var head=new StackPanel();
             panel.Children.Add(new Border{Background=Popup.Header(),CornerRadius=new CornerRadius(16),
                 Padding=new Thickness(19,16,18,16),Margin=new Thickness(0,0,0,14),Child=head});
@@ -41,11 +42,15 @@ namespace HuanYi {
             pill.MouseLeftButtonUp+=delegate{if(Toggle!=null)Toggle();};
             DockPanel.SetDock(pill,Dock.Right);row.Children.Add(pill);
             row.Children.Add(Popup.Txt("划词翻译",23,Brushes.White,FontWeights.Bold));
-            var help=Popup.Txt("拖选下面任意一句，松开鼠标查看语种和中文译文。",13,Popup.ColorOf("#D8F5EC"),FontWeights.Normal);
+            help=Popup.Txt("拖选下面任意一句，松开鼠标查看语种和中文译文。",13,Popup.ColorOf("#D8F5EC"),FontWeights.Normal);
             help.Margin=new Thickness(0,9,0,0);head.Children.Add(help);
             var list=new StackPanel();
-            panel.Children.Add(new Border{Background=Brushes.White,BorderThickness=new Thickness(1),
-                BorderBrush=Popup.ColorOf("#D9E7E3"),CornerRadius=new CornerRadius(13),Child=list,Padding=new Thickness(17,3,17,3)});
+            var middle=new Grid();
+            panel.Children.Add(middle);
+            examplesPanel=new Border{Background=Brushes.White,BorderThickness=new Thickness(1),
+                BorderBrush=Popup.ColorOf("#D9E7E3"),CornerRadius=new CornerRadius(13),Child=list,Padding=new Thickness(17,3,17,3)};
+            middle.Children.Add(examplesPanel);
+            middle.Children.Add(MakeEditor());
             for(int i=0;i<samples.Length;i++){
                 if(i>0)list.Children.Add(new Border{Height=1,Background=Popup.ColorOf("#E6EEEB")});
                 var item=new DockPanel {Margin=new Thickness(0,11,0,11)};
@@ -63,32 +68,13 @@ namespace HuanYi {
             var captureRow=new System.Windows.Controls.Primitives.UniformGrid{Rows=1,Columns=3,Margin=new Thickness(-4,13,-4,0)};
             foreach(var mode in CaptureCommand.All)captureRow.Children.Add(CaptureButton(mode));
             panel.Children.Add(captureRow);
-            var tips=Popup.Txt("拖动标题栏固定浮窗，点击图钉恢复跟随。截图标注支持箭头、矩形和文字。框选时按 Esc 或右键取消。",13,gray,FontWeights.Normal);
+            tips=Popup.Txt(DefaultTips,13,gray,FontWeights.Normal);
             tips.TextWrapping=TextWrapping.Wrap;tips.LineHeight=22;tips.Margin=new Thickness(0,17,0,9);
             panel.Children.Add(tips);
-            var note=Popup.Txt("截图标注自动复制图片。OCR 和翻译不会自动复制。右击「译」可暂停或退出。",12,teal,FontWeights.Normal);
+            var note=Popup.Txt("数据只在本机处理，不上传。框选截图时按住 Shift 可先打码再复制。",12,teal,FontWeights.Normal);
             note.TextWrapping=TextWrapping.Wrap;panel.Children.Add(note);
             SetState(false);
-            PreviewKeyDown+=delegate(object sender,KeyEventArgs e){if(e.Key==Key.Escape)Close();};
-        }
-        readonly TextBlock[] keys=new TextBlock[3];
-        Border CaptureButton(CaptureMode mode) {
-            var box=new StackPanel();
-            box.Children.Add(Popup.Txt(CaptureCommand.Title(mode),15,dark,FontWeights.SemiBold));
-            var key=Popup.Txt(CaptureCommand.Shortcut(mode),12,teal,FontWeights.Normal);
-            keys[(int)mode]=key;
-            key.Margin=new Thickness(0,4,0,0);box.Children.Add(key);
-            var item=new Border{Child=box,Background=Brushes.White,Padding=new Thickness(16,11,12,11),
-                Margin=new Thickness(4,0,4,0),Cursor=Cursors.Hand,
-                CornerRadius=new CornerRadius(11),BorderThickness=new Thickness(1),BorderBrush=Popup.ColorOf("#D9E7E3")};
-            item.MouseEnter+=delegate{item.Background=Popup.ColorOf("#E4F6F2");};
-            item.MouseLeave+=delegate{item.Background=Brushes.White;};
-            item.MouseLeftButtonUp+=delegate{if(Capture!=null)Capture(mode);};
-            return item;
-        }
-        internal void SetKeys(Func<CaptureMode,bool> available) {
-            foreach(var mode in CaptureCommand.All)
-                keys[(int)mode].Text=available(mode)?CaptureCommand.Shortcut(mode):"已占用，点此启动";
+            PreviewKeyDown+=HandleKey;
         }
         internal void SetState(bool pause) {
             status.Text=pause?"已暂停":"离线运行中";

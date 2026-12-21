@@ -23,9 +23,15 @@ namespace HuanYi {
                 Size win=ScreenshotEditor.WindowForImage(w,h,dpi,new Size(1366,768),16,151,342);
                 double factor=(win.Width-16)/w;
                 check(factor>1 && Math.Abs(win.Height-151-h*factor)<1.01/dpi,"fill short capture at "+dpi);
+                var medium=ScreenshotEditor.WindowForImage(811,402,dpi,new Size(1366,768),16,151,342);
+                double scale=(medium.Width-16)*dpi/811;
+                check(Math.Abs(scale-Math.Round(scale))<.00001 && Math.Abs((medium.Height-151)*dpi-402*scale)<.001,
+                    "whole pixel preview "+dpi);
                 var large=ScreenshotEditor.WindowForImage(3840,2160,dpi,new Size(1366,768),16,151,342);
                 check(large.Height<=737 && large.Width<=1335,"large inside work area at "+dpi);
             }
+            var natural=ScreenshotEditor.WindowForImage(811,402,1,new Size(1920,1040),16,151,342);
+            check(natural==new Size(827,553),"near 100% stays 100%");
             var data=new byte[w*h*4];
             for(int i=0;i<data.Length;i+=4){data[i]=(byte)(i%237);data[i+2]=230;}
             var src=BitmapSource.Create(w,h,96,96,PixelFormats.Bgr32,null,data,w*4);

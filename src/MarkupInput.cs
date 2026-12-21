@@ -39,9 +39,15 @@ namespace HuanYi {
                         (knob%2==0?Cursors.SizeNWSE:Cursors.SizeNESW);
                     return;
                 }
-                if(document.Hit(point.Value,4*surface.Unit)>=0){layer.Cursor=Cursors.SizeAll;return;}
+                if(HitForTool(point.Value)>=0){layer.Cursor=Cursors.SizeAll;return;}
             }
             layer.Cursor=tool==MarkTool.Text?Cursors.IBeam:tool==MarkTool.Select?Cursors.Arrow:Cursors.Cross;
+        }
+        int HitForTool(Point p) {
+            int hit=document.Hit(p,4*surface.Unit);
+            if(tool!=MarkTool.Mosaic || hit<0)return hit;
+            // Starting on a label should cover it, not move it.
+            return document.At(hit).Tool==MarkTool.Mosaic && hit==selected?hit:-1;
         }
         void Down(object sender,MouseButtonEventArgs e) {
             if(drawing || panning || input!=null && (input.IsMouseOver || grip.IsMouseOver || resizeGrip.IsMouseOver))return;
@@ -50,7 +56,7 @@ namespace HuanYi {
             CommitText();
             layer.Focus();
             int knob=HandleAt(p);
-            int index=knob>=0?selected:document.Hit(p,4*surface.Unit);
+            int index=knob>=0?selected:HitForTool(p);
             Select(index);
             if(index>=0 && document.At(index).Tool==MarkTool.Text && e.ClickCount==2){
                 EditText(index);return;
@@ -85,7 +91,7 @@ namespace HuanYi {
                 if(surface.Draft.Tool==MarkTool.Text)sizeLabel.Text=surface.Draft.FontSize.ToString("0")+" 号";
             }else {
                 var mark=surface.Draft;
-                mark.B=!shift?document.Clamp(p):mark.Tool==MarkTool.Rectangle?document.Square(mark.A,p):document.SnapDirection(mark.A,p);
+                mark.B=!shift?document.Clamp(p):(mark.Tool==MarkTool.Rectangle || mark.Tool==MarkTool.Mosaic)?document.Square(mark.A,p):document.SnapDirection(mark.A,p);
             }
             surface.InvalidateVisual();
         }
@@ -118,11 +124,7 @@ namespace HuanYi {
             bool ctrl=(Keyboard.Modifiers&ModifierKeys.Control)!=0;
             bool shift=(Keyboard.Modifiers&ModifierKeys.Shift)!=0;
             if(e.Key==Key.Escape){
-                if(panning)StopPan();
-                else if(drawing)CancelDraft();
-                else if(input!=null)CommitText();
-                else if(extraction.IsVisible)HideExtraction();
-                else TryFinish();
+                if(!e.IsRepeat)CopyAndClose();
                 e.Handled=true;return;
             }
             if(panning || drawing)return;
@@ -158,6 +160,7 @@ namespace HuanYi {
                     case Key.A:PickTool(MarkTool.Arrow);break;
                     case Key.R:PickTool(MarkTool.Rectangle);break;
                     case Key.T:PickTool(MarkTool.Text);break;
+                    case Key.M:PickTool(MarkTool.Mosaic);break;
                     case Key.F2:if(Styled!=null && Styled.Tool==MarkTool.Text)EditText(selected);break;
                     case Key.OemOpenBrackets:case Key.OemMinus:case Key.Subtract:ResizeStyle(-1);break;
                     case Key.OemCloseBrackets:case Key.OemPlus:case Key.Add:ResizeStyle(1);break;

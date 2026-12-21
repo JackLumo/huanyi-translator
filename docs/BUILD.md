@@ -18,7 +18,7 @@
 
 **已有完整程序包**
 
-从 [v1.8.0](https://github.com/JackLumo/huanyi-translator/releases/tag/v1.8.0) 下载完整 ZIP，比对 SHA-256 后将它解压到仓库外的 `..\portable`。直接指定其中的 `离线组件` 文件夹。建议使用全新解压的副本，避免已有个人词库改变测试结果。
+从 [v1.9.0](https://github.com/JackLumo/huanyi-translator/releases/tag/v1.9.0) 下载完整 ZIP，比对 SHA-256 后将它解压到仓库外的 `..\portable`。直接指定其中的 `离线组件` 文件夹。建议使用全新解压的副本，避免已有个人词库改变测试结果。
 
 ```powershell
 $runtime = (Resolve-Path -LiteralPath '..\portable\离线组件').Path
@@ -68,9 +68,9 @@ foreach ($entry in Get-Content -LiteralPath '.\src\Resources\runtime.sha256') {
 
 | 文件 | 用途 |
 | --- | --- |
-| `HuanYi-1.8.0-win-x64.exe` | 带完整离线组件的自解压启动器 |
-| `HuanYi-1.8.0-win-x64.zip` | 便携目录，含程序、模型、示例词库与许可 |
-| `HuanYi-1.8.0-source.zip` | 与发布版本对应的源码、文档、测试和构建工具 |
+| `HuanYi-1.9.0-win-x64.exe` | 带完整离线组件的自解压启动器 |
+| `HuanYi-1.9.0-win-x64.zip` | 便携目录，含程序、模型、示例词库与许可 |
+| `HuanYi-1.9.0-source.zip` | 与发布版本对应的源码、文档、测试和构建工具 |
 | `SHA256SUMS.txt` | 前三项的 SHA-256 |
 
 `tools/files.txt` 限定源码包文件。`src/Resources/runtime.sha256` 限定组件内容。打包器在编译启动器前后核对相同的载荷。ZIP 使用固定顺序、固定时间和存储模式。`StableBuild.ps1` 规范化自有未签名程序集的时间戳和模块标识。相同环境下可以分别从仓库和源码 ZIP 重建并比较哈希。不同系统类型库、编译器、换行或工具版本可能产生不同字节。第三方二进制文件保持原样。
@@ -86,7 +86,7 @@ try {
         $expected = $Matches[1]
         if ((Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash -ne $expected) { throw "Mismatch $name" }
     }
-    $exe = '.\HuanYi-1.8.0-win-x64.exe'
+    $exe = '.\HuanYi-1.9.0-win-x64.exe'
     $result = Start-Process -WindowStyle Hidden -FilePath $exe -ArgumentList '--verify' -Wait -PassThru
     if ($result.ExitCode -ne 0) { throw 'Embedded file verification failed' }
 } finally {

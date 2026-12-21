@@ -27,7 +27,7 @@ namespace HuanYi {
 
         void AddExtractionButton(Panel bar) {
             var path="M 1,6 L 1,2 5,2 M 13,2 L 17,2 17,6 M 1,12 L 1,16 5,16 M 13,16 L 17,16 17,12 M 5,6 L 13,6 M 9,6 L 9,13";
-            scan=Chip(IconText("识别文字",path,accent,false),"识别原图文字（OCR）  Ctrl + Shift + O",ToggleExtraction);
+            scan=Chip(IconText("识别文字",path,accent,false),"识别图片文字，跳过打码内容  Ctrl + Shift + O",ToggleExtraction);
             scan.Margin=new Thickness(8,1,0,1);scan.Background=soft;
             bar.Children.Add(scan);
         }
@@ -39,7 +39,7 @@ namespace HuanYi {
             DockPanel.SetDock(extraction,Dock.Bottom);root.Children.Add(extraction);
             var row=new DockPanel{Margin=new Thickness(0,0,0,5)};
             DockPanel.SetDock(row,Dock.Top);content.Children.Add(row);
-            var close=Symbol("M 4,4 L 14,14 M 14,4 L 4,14","收起识别结果  Esc",HideExtraction);
+            var close=Symbol("M 4,4 L 14,14 M 14,4 L 4,14","收起识别结果",HideExtraction);
             close.Margin=new Thickness(8,1,0,1);DockPanel.SetDock(close,Dock.Right);row.Children.Add(close);
             copyResult=Chip(copyTitle,"复制识别文字，选中部分文字可仅复制选区",CopyResult);
             copyResult.Background=accent;copyResult.Height=31;copyResult.MinWidth=90;
@@ -67,10 +67,12 @@ namespace HuanYi {
             if(extraction.Visibility==Visibility.Visible){HideExtraction();return;}
             if(saving || drawing || panning || closed)return;
             CommitText();CancelDraft();
+            if(!CheckMask())return;
+            var snapshot=document.Snapshot(null,-1);
             int ticket=Interlocked.Increment(ref ocrGeneration);
             extraction.Visibility=Visibility.Visible;
             scan.BorderBrush=accent;
-            ocrTitle.Text="正在本机识别原图…";
+            ocrTitle.Text=snapshot.HasMosaic?"正在本机识别已打码图片…":"正在本机识别原图…";
             resultText.Text="";RefreshCopyButton();
             savedHeight=Height;savedTop=Top;savedMinimum=MinHeight;expandedHeight=0;
             if(IsLoaded && WindowState==WindowState.Normal) {
@@ -89,7 +91,7 @@ namespace HuanYi {
             }
             ThreadPool.QueueUserWorkItem(delegate {
                 string value=null;
-                try { if(!stop())value=readOriginal(document,stop); }
+                try { if(!stop())value=readOriginal(snapshot,stop); }
                 catch(Exception) {value=null;}
                 finally {Interlocked.Decrement(ref busyReaders);}
                 if(stop() || Dispatcher.HasShutdownStarted)return;
@@ -104,13 +106,14 @@ namespace HuanYi {
             resultText.Text=ok?value:"";
             resultText.ScrollToHome();
             string name=ok?Languages.Name(value):null;
-            ocrTitle.Text=ok?"原图文字  ·  "+(name=="语种未确定"?"本机 OCR":name)+"  ·  请核对结果":error;
+            ocrTitle.Text=ok?(document.HasMosaic?"打码后文字  ·  ":"原图文字  ·  ")+(name=="语种未确定"?"本机 OCR":name)+"  ·  请核对结果":error;
             ocrTitle.ToolTip=ocrTitle.Text;
             RefreshCopyButton();
         }
         void CopyResult(){
             if(!copyResult.IsEnabled || closed)return;
             CommitText();
+            if(!copyResult.IsEnabled || !CheckMask())return;
             var text=resultText.SelectionLength>0?resultText.SelectedText:resultText.Text;
             bool ok=false;
             try {ok=writeText(text);}catch{}
@@ -123,6 +126,7 @@ namespace HuanYi {
         void ClearExtraction() {
             Interlocked.Increment(ref ocrGeneration);
             resultText.Clear();ocrTitle.Text="";ocrTitle.ToolTip=null;
+            RefreshCopyButton();
             extraction.Visibility=Visibility.Collapsed;scan.BorderBrush=Brushes.Transparent;
         }
         void HideExtraction(){

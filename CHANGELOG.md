@@ -1,5 +1,19 @@
 # 版本记录 · Release notes
 
+## [v1.9.0](https://github.com/JackLumo/huanyi-translator/releases/tag/v1.9.0)
+
+- Alt + A 框选后自动复制，右下角显示预览。悬停查看原始像素，点击才打开编辑器。编辑器优先按 100% 或整数倍显示，支持箭头、矩形、文字和马赛克。
+- 编辑器内按 Esc 复制当前图片并关闭。刚复制了 OCR 文字时，点「完成」可保留这段文字。
+- 单击托盘「译」，点卡片上的「更改」自定义截图、OCR 和翻译快捷键。新组合被占用时保留原设置。
+- 增加多语种界面短语与相对时间识别，改进以中文为主的短句中的外语识别。请核对原文中的数字、时间与否定表达。
+- 六种语言的使用说明新增四段操作动图、隐私截图演示及快捷键设置示例。
+
+### 先打码再复制
+
+普通 Alt + A 会先复制原图。需要遮盖隐私时，在拖动框选时按住 **Shift**，确认出现「隐私截图」再松开鼠标。点击右下角卡片，用「马赛克」或 M 完整覆盖敏感区域，检查边缘，再按 Esc 复制打码图。遮盖的像素在导出时被替换。后续修改无法撤回其他程序已读取的内容。请阅读[安全与隐私说明](https://github.com/JackLumo/huanyi-translator/blob/v1.9.0/SECURITY.md)。
+
+升级前请在托盘取消旧版登录自启并退出，再将新版安装到新目录。按需迁移个人短语、浮窗和快捷键设置，重新勾选登录自启。请勿混用不同版本的模型和 DLL。
+
 ## [v1.8.0](https://github.com/JackLumo/huanyi-translator/releases/tag/v1.8.0)
 
 首个公开版本，适用于 Windows x64。程序界面和翻译结果使用简体中文。
@@ -21,7 +35,7 @@
 
 - 可从托盘启用当前用户登录自启，重复启动保持一个实例。解锁或唤醒后刷新快捷键。
 - 关闭翻译浮窗后可继续划词。空闲时释放模型，后续请求按需加载。
-- 保留最近两次运行的时间和状态，便于排查退出问题。详见[安全说明](SECURITY.md)。
+- 保留最近两次运行的时间和状态，便于排查退出问题。详见[安全说明](https://github.com/JackLumo/huanyi-translator/blob/v1.8.0/SECURITY.md)。
 
 ### 安装提示
 
@@ -31,4 +45,4 @@
 
 ## English summary
 
-The first public Windows x64 release includes local translation into Simplified Chinese, mixed-language selection, region OCR, screenshot translation and editable annotations. It adds optional sign-in startup, shortcut recovery on resume and background image preparation. The executables are unsigned. Use a fresh installation directory and verify the published hashes. Alt + A automatically copies the original image before annotation. See the [English guide](docs/README.en.md) for setup and limitations.
+The first public Windows x64 release includes local translation into Simplified Chinese, mixed-language selection, region OCR, screenshot translation and editable annotations. It adds optional sign-in startup, shortcut recovery on resume and background image preparation. The executables are unsigned. Use a fresh installation directory and verify the published hashes. Alt + A automatically copies the original image before annotation. See the [English guide](https://github.com/JackLumo/huanyi-translator/blob/v1.8.0/docs/README.en.md) for setup and limitations.

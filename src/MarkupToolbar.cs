@@ -28,6 +28,8 @@ namespace HuanYi {
             AddTool(bar,MarkTool.Arrow,"箭头","M 1,17 L 10,5.7 5,5 17,1 13.3,13 12,8 Z","A");
             AddTool(bar,MarkTool.Rectangle,"矩形","M 1,2 L 17,2 17,15 1,15 Z","R");
             AddTool(bar,MarkTool.Text,"文字","M 2,5 L 2,1 16,1 16,5 M 9,1 L 9,16 M 5,16 L 13,16","T");
+            AddTool(bar,MarkTool.Mosaic,"马赛克","M 1,1 L 17,1 17,17 1,17 Z M 6.4,1 V 17 M 11.6,1 V 17 M 1,6.4 H 17 M 1,11.6 H 17","M");
+            tools[MarkTool.Mosaic].ToolTip="马赛克  M  ·  拖动遮盖，导出时完全替换覆盖区域";
             bar=new StackPanel{Orientation=Orientation.Horizontal};
             groups.Children.Add(bar);Divider(bar);
             for(int i=0;i<Swatches.Length;i++) {
@@ -58,17 +60,25 @@ namespace HuanYi {
             bar.Children.Add(undo);bar.Children.Add(redo);bar.Children.Add(delete);
             AddExtractionButton(bar);
             host.SizeChanged+=delegate{
-                bool compact=host.ActualWidth<590;
-                foreach(var b in tools.Values){
-                    ((StackPanel)b.Content).Children[1].Visibility=compact?Visibility.Collapsed:Visibility.Visible;
-                    b.Padding=compact?new Thickness(4,3,4,3):new Thickness(9,4,9,4);
+                double width=host.ActualWidth;
+                bool tight=width<809,medium=width<965;
+                foreach(var pair in tools) {
+                    var button=pair.Value;
+                    bool show=width>=757 || pair.Key==MarkTool.Mosaic && width>=669 ||
+                        pair.Key==MarkTool.Text && width>=706 || pair.Key==MarkTool.Arrow && width>=733;
+                    ((StackPanel)button.Content).Children[1].Visibility=show?Visibility.Visible:Visibility.Collapsed;
+                    double padding=tight?2:medium?4:9;
+                    button.Padding=new Thickness(padding,4,padding,4);
                 }
-                foreach(var b in colors)b.Width=compact?24:28;
-                undo.Width=redo.Width=delete.Width=compact?25:31;
-                sizeLabel.Width=compact?46:57;
+                foreach(var b in colors)b.Width=medium?22:28;
+                undo.Width=redo.Width=delete.Width=tight?22:medium?24:31;
+                sizeLabel.Width=medium?45:57;
+                less.Width=more.Width=tight?22:26;
+                scan.Padding=new Thickness(tight?5:9,4,tight?5:9,4);
+                double gap=tight?2:medium?4:8;
                 foreach(StackPanel section in groups.Children){
                     var line=section.Children[0] as Border;
-                    if(line!=null)line.Margin=new Thickness(compact?4:8,0,compact?4:8,0);
+                    if(line!=null)line.Margin=new Thickness(gap,0,gap,0);
                 }
             };
         }
@@ -77,7 +87,7 @@ namespace HuanYi {
             var frame=new Border{Child=footer,Background=Brushes.White,BorderBrush=border,
                 BorderThickness=new Thickness(0,1,0,0),Padding=new Thickness(13,10,13,10)};
             DockPanel.SetDock(frame,Dock.Bottom);root.Children.Add(frame);
-            var done=Chip(IconText("完成","M 2,9 L 7,14 16,4",Brushes.White,false),"完成并保留最后一次复制的内容  Enter",delegate{TryFinish();});
+            var done=Chip(IconText("完成","M 2,9 L 7,14 16,4",Brushes.White,false),"完成并保留最后一次复制的内容  Enter  ·  复制图片并关闭  Esc",delegate{TryFinish();});
             done.Background=accent;done.MinWidth=86;
             DockPanel.SetDock(done,Dock.Right);footer.Children.Add(done);
             var save=Chip(IconText("保存","M 9,1 L 9,12 M 4,7 L 9,12 14,7 M 1,12 L 1,17 17,17 17,12",ink,false),"保存原尺寸 PNG  Ctrl + S",Save);
@@ -86,7 +96,7 @@ namespace HuanYi {
             var copyLabel=new StackPanel{Orientation=Orientation.Horizontal};
             copyLabel.Children.Add(ToolIcon("M 6,5 L 15,5 15,16 6,16 Z M 3,12 L 2,12 2,1 11,1 11,2",accent,false));
             status.Text="自动复制";status.Margin=new Thickness(6,0,0,0);copyLabel.Children.Add(status);
-            var copy=Chip(copyLabel,"再次复制图片  Ctrl + C",delegate{CommitText();CopyNow(true);});
+            var copy=Chip(copyLabel,"复制当前图片  Ctrl + C  ·  复制图片并关闭  Esc",delegate{CommitText();CopyNow(true);});
             copy.Background=soft;copy.Margin=new Thickness(2,0,4,0);
             DockPanel.SetDock(copy,Dock.Right);footer.Children.Add(copy);
             var zoom=ZoomControls();
@@ -151,6 +161,7 @@ namespace HuanYi {
         }
         void PickTool(MarkTool mode) {
             CommitText();CancelDraft();tool=mode;
+            if(mode==MarkTool.Mosaic && extraction.Visibility==Visibility.Visible)HideExtraction();
             if(mode!=MarkTool.Select)Select(-1);
             foreach(var pair in tools) {
                 pair.Value.Background=pair.Key==mode?soft:Brushes.Transparent;
@@ -159,13 +170,21 @@ namespace HuanYi {
             UpdateCursor(null);RefreshHistory();
         }
         Mark Styled {get{return typing??document.At(selected);}}
+        bool MaskStyle {get{return Styled!=null?Styled.Tool==MarkTool.Mosaic:tool==MarkTool.Mosaic;}}
         void UpdateStyles() {
             var mark=Styled;
             Color current=mark==null?color:mark.Color;
             for(int i=0;i<colors.Count;i++){
-                bool active=current==((SolidColorBrush)Popup.ColorOf(Swatches[i])).Color;
+                colors[i].IsEnabled=!MaskStyle;
+                colors[i].Opacity=MaskStyle?.32:1;
+                bool active=!MaskStyle && current==((SolidColorBrush)Popup.ColorOf(Swatches[i])).Color;
                 colors[i].BorderBrush=active?accent:Brushes.Transparent;
                 colors[i].Background=active?soft:Brushes.Transparent;
+            }
+            if(MaskStyle) {
+                sizeLabel.Text="遮盖";
+                less.IsEnabled=more.IsEnabled=false;
+                return;
             }
             bool text=mark!=null?mark.Tool==MarkTool.Text:tool==MarkTool.Text;
             double value=text?(mark==null?fontSize:mark.FontSize):(mark==null?stroke:mark.Weight);
@@ -173,6 +192,7 @@ namespace HuanYi {
             less.IsEnabled=value>(text?6:1);more.IsEnabled=value<(text?256:30);
         }
         void ChooseColor(int index) {
+            if(MaskStyle)return;
             color=((SolidColorBrush)Popup.ColorOf(Swatches[index])).Color;
             if(input!=null){typing.Color=color;input.Foreground=new SolidColorBrush(color);PositionInput();ScheduleCopy();}
             else if(document.At(selected)!=null) {
@@ -182,6 +202,7 @@ namespace HuanYi {
             UpdateStyles();
         }
         void ResizeStyle(int direction) {
+            if(MaskStyle)return;
             Mark mark=Styled;
             bool text=mark!=null?mark.Tool==MarkTool.Text:tool==MarkTool.Text;
             if(text)fontSize=Math.Min(256,Math.Max(6,(mark==null?fontSize:mark.FontSize)+direction*2));
@@ -202,10 +223,11 @@ namespace HuanYi {
             delete.IsEnabled=selected>=0 || typing!=null && typing.Visible;
             var mark=Styled;
             hint.Text=typing!=null?"拖绿柄移动或缩放，回车确认，Shift + 回车换行":
+                MaskStyle?(privateCapture?"框住隐私，核对后按 Esc 复制并关闭":"拖动遮盖，建议多留一圈边缘") :
                 mark!=null?(mark.Tool==MarkTool.Text?"拖动文字或角点，双击可修改":"拖动标记或控制点，Delete 删除"):
                 tool==MarkTool.Text?"单击输入文字，双击可修改":
                 tool==MarkTool.Rectangle?"按住 Shift 画正方形":
-                tool==MarkTool.Select?"拖动标记，拖角点调整大小":"按住 Shift 画水平或斜向箭头";
+                tool==MarkTool.Select?"拖动标记，拖角点调整大小":"Shift 对齐箭头，Esc 复制并关闭";
             hint.ToolTip=hint.Text;UpdateStyles();
         }
     }

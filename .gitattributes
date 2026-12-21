@@ -2,6 +2,7 @@
 *.bin binary
 *.ico binary
 *.png binary
+*.gif binary
 *.svg text eol=lf
 *.ps1 text eol=lf
 *.cs text eol=lf

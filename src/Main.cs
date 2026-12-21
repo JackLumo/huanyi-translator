@@ -12,7 +12,7 @@ using Point=System.Drawing.Point;
 
 [assembly: System.Reflection.AssemblyTitle("划词翻译")]
 [assembly: System.Reflection.AssemblyDescription("本机离线划词翻译")]
-[assembly: System.Reflection.AssemblyVersion("1.8.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.9.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace HuanYi {
@@ -175,9 +175,11 @@ namespace HuanYi {
         Trial trial;
         Worker worker;
         Buttons buttons;
+        readonly ShortcutFile shortcuts=new ShortcutFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"离线组件"));
         CaptureKeys captureKeys;
         RegionPicker picker;
         ScreenshotEditor editor;
+        CapturePreview capturePreview;
         ImageClipboard imageClipboard;
         readonly Forms.ToolStripItem[] actions=new Forms.ToolStripItem[3];
         uint ignoreButtonsThrough;
@@ -274,6 +276,7 @@ namespace HuanYi {
             tray.MouseClick+=delegate(object sender,Forms.MouseEventArgs args){if(args.Button==Forms.MouseButtons.Left)ShowTrial();};
             var timer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(80)};
             timer.Tick+=delegate{
+                if(capturePreview!=null && (NativeWin.GetAsyncKeyState(27)&0x8000)!=0)ClosePreview();
                 if(popup.IsVisible && ((NativeWin.GetAsyncKeyState(27)&0x8000)!=0 ||
                     (hintExpires!=0 && Stopwatch.GetTimestamp()>=hintExpires) ||
                     (active!=IntPtr.Zero && !StillHere())))Cancel();
@@ -298,11 +301,13 @@ namespace HuanYi {
             if(e.Mode==PowerModes.Resume)Post(ResumeDesktop);
         }
         void SessionChanged(object sender,SessionSwitchEventArgs e) {
+            if(e.Reason==SessionSwitchReason.SessionLock)Post(ClosePreview);
             if(e.Reason==SessionSwitchReason.SessionUnlock || e.Reason==SessionSwitchReason.ConsoleConnect ||
                 e.Reason==SessionSwitchReason.RemoteConnect)Post(ResumeDesktop);
         }
         void ResumeDesktop() {
             if(quitting)return;
+            ClosePreview();
             Cancel();
             if(captureKeys!=null)captureKeys.Dispose();
             captureKeys=null;
@@ -316,7 +321,8 @@ namespace HuanYi {
                 trial=new Trial();
                 trial.Closed+=delegate{trial=null;};
                 trial.Toggle+=Toggle;
-                trial.Capture+=delegate(CaptureMode command) {trial.Hide();FromMenu(command);};
+                trial.ChangeKey=ChangeKey;
+                trial.Capture+=delegate(CaptureMode command) {trial.EndEdit();trial.Hide();FromMenu(command);};
             }
             RefreshKeys();
             trial.SetState(paused);
@@ -325,6 +331,7 @@ namespace HuanYi {
         }
         void Toggle() {
             paused=!paused;Cancel();
+            if(paused)ClosePreview();
             diagnostic.Text=paused?"已暂停":"等待划选文字";
             pause.Text=paused?"恢复划词翻译":"暂停划词翻译";
             tray.Text=paused?"划词翻译已暂停 | 右击恢复":"划词翻译 · 本机离线 | 单击试译，右击设置";
@@ -344,7 +351,9 @@ namespace HuanYi {
         }
         void MouseButton(int msg,Point p,uint time) {
             if(quitting||paused||picker!=null)return;
-            if(editor!=null && (editor.IsMouseOver || editor.IsEditing)) {
+            if((capturePreview!=null && capturePreview.IsMouseOver) ||
+                (editor!=null && (editor.IsMouseOver || editor.IsEditing)) ||
+                (trial!=null && trial.Editing && trial.IsMouseOver)) {
                 picking=false;
                 if(preview!=null){preview.Dispose();preview=null;}
                 return;
@@ -425,17 +434,32 @@ namespace HuanYi {
             });
         }
         bool Available(CaptureMode mode){return captureKeys!=null && captureKeys.Available(mode);}
+        string ChangeKey(CaptureMode mode,CaptureShortcut value) {
+            if(captureKeys==null)RefreshKeys();
+            if(captureKeys==null)return "暂时无法启用快捷键。仍可点击卡片标题启动。";
+            string error=captureKeys.Change(mode,value);
+            RefreshKeys();
+            return error;
+        }
+        void Hotkey(CaptureMode mode) {
+            if(trial!=null && trial.IsActive && trial.Editing) {
+                trial.PreviewShortcut(captureKeys.Get(mode));
+                return;
+            }
+            StartRegion(mode);
+        }
         void RefreshKeys() {
             if(captureKeys==null) {
-                try{captureKeys=new CaptureKeys(StartRegion);}
+                try{captureKeys=new CaptureKeys(Hotkey,shortcuts);}
                 catch(System.ComponentModel.Win32Exception){}
                 catch(InvalidOperationException){}
             }else captureKeys.Retry();
+            CaptureShortcut[] current=captureKeys!=null?Array.ConvertAll(CaptureCommand.All,captureKeys.Get):shortcuts.Load();
             foreach(var mode in CaptureCommand.All) {
-                actions[(int)mode].Text=CaptureCommand.Title(mode)+"     "+CaptureCommand.Shortcut(mode)+
+                actions[(int)mode].Text=CaptureCommand.Title(mode)+"     "+current[(int)mode]+
                     (Available(mode)?"":"  ·  快捷键被占用");
             }
-            if(trial!=null)trial.SetKeys(Available);
+            if(trial!=null)trial.SetKeys(current,Available);
         }
         void FromMenu(CaptureMode command) {
             int request=version;
@@ -448,7 +472,8 @@ namespace HuanYi {
         }
         void StartRegion(CaptureMode command) {
             if(quitting)return;
-            if(editor!=null && !editor.TryFinish()){editor.Activate();return;}
+            ClosePreview();
+            if(editor!=null && (editor.NeedsConfirmation || !editor.TryFinish())){editor.Activate();return;}
             bool wasOpen=picker!=null;
             Cancel();
             lastTime=0;
@@ -476,6 +501,7 @@ namespace HuanYi {
         }
         void FinishRegion(Rectangle area,CaptureMode command) {
             bool translate=command==CaptureMode.Translate;
+            bool guarded=picker!=null && picker.PrivateCapture;
             picker=null;
             picking=false;
             suppressRelease=true;
@@ -500,7 +526,7 @@ namespace HuanYi {
                     if(command==CaptureMode.Screenshot) {
                         var source=MarkupDocument.FromBitmap(frame);
                         Post(delegate {
-                            if(!Stale(gesture) && gesture.Active())OpenEditor(new MarkupDocument(source),point);
+                            if(!Stale(gesture) && gesture.Active())ShowCapturePreview(new MarkupDocument(source),point,guarded);
                         });
                         return;
                     }
@@ -533,10 +559,36 @@ namespace HuanYi {
                 }
             });
         }
-        void OpenEditor(MarkupDocument document,Point point) {
+        void ClosePreview() {
+            if(capturePreview!=null)capturePreview.Dismiss();
+        }
+        void ShowCapturePreview(MarkupDocument document,Point point,bool guarded) {
+            try {
+                ClosePreview();
+                if(imageClipboard==null)imageClipboard=new ImageClipboard();
+                var area=Forms.Screen.FromPoint(new Point(point.X-1,point.Y-1)).WorkingArea;
+                var window=new CapturePreview(document,guarded,area,imageClipboard.Put,delegate(bool copied){
+                    if(quitting || paused || editor!=null)return;
+                    Cancel();
+                    OpenEditor(document,point,guarded,copied);
+                });
+                capturePreview=window;
+                window.Closed+=delegate {
+                    if(capturePreview==window)capturePreview=null;
+                    picking=false;
+                    if(!quitting)diagnostic.Text="等待划选文字";
+                };
+                window.Open();
+                diagnostic.Text=guarded?"隐私截图  ·  等待打码":"截图预览  ·  点击可编辑";
+            }catch{
+                ClosePreview();
+                RegionError(point,CaptureMode.Screenshot,"无法显示截图预览，请缩小选区后重试。");
+            }
+        }
+        void OpenEditor(MarkupDocument document,Point point,bool guarded,bool copied) {
             try {
                 if(imageClipboard==null)imageClipboard=new ImageClipboard();
-                var window=new ScreenshotEditor(document,imageClipboard.Put);
+                var window=new ScreenshotEditor(document,imageClipboard.Put,privateCapture:guarded,alreadyCopied:copied);
                 editor=window;
                 window.Closed+=delegate {
                     if(editor==window)editor=null;
@@ -604,6 +656,7 @@ namespace HuanYi {
             SystemEvents.PowerModeChanged-=PowerChanged;
             SystemEvents.SessionSwitch-=SessionChanged;
             if(canRecover)UnregisterApplicationRestart();
+            ClosePreview();
             if(editor!=null)editor.Close();
             if(imageClipboard!=null)imageClipboard.Dispose();
             if(picker!=null)picker.Dispose();

@@ -55,10 +55,15 @@ namespace HuanYi {
         internal static Size WindowForImage(int w,int h,double dpi,Size work,double insetX,double insetY,double minWidth) {
             double width=Math.Max(1,work.Width-insetX-32),height=Math.Max(1,work.Height-insetY-32);
             double fitted=Math.Min(width/w,height/h);
-            double wanted=Math.Max(1/dpi,864.0/w);
-            double scale=Math.Min(fitted,wanted);
-            return new Size(Math.Max(minWidth,insetX+Math.Ceiling(w*scale*dpi)/dpi),
-                insetY+Math.Ceiling(h*scale*dpi)/dpi);
+            // Avoid soft fractional enlargement just to reach a nominal window
+            // width. Prefer physical pixels, then whole multiples for small crops.
+            double desired=w/dpi>=600?1:Math.Max(1,Math.Round(864*dpi/w));
+            double limit=fitted*dpi;
+            double scale=Math.Min(limit,desired);
+            if(limit<desired && limit>=1 && Math.Floor(limit)*w/dpi>=Math.Max(580,minWidth-insetX))
+                scale=Math.Floor(limit);
+            return new Size(Math.Max(minWidth,insetX+Math.Ceiling(w*scale-1e-7)/dpi),
+                insetY+Math.Ceiling(h*scale-1e-7)/dpi);
         }
         Rect WorkArea() {
             var work=System.Windows.Forms.Screen.FromHandle(new System.Windows.Interop.WindowInteropHelper(this).Handle).WorkingArea;
@@ -181,7 +186,11 @@ namespace HuanYi {
             if(viewer.ActualHeight<1 || viewer.ActualWidth<1)return;
             double dpi=VisualTreeHelper.GetDpi(this).DpiScaleX;
             viewer.VerticalScrollBarVisibility=viewer.HorizontalScrollBarVisibility=fit?ScrollBarVisibility.Disabled:ScrollBarVisibility.Auto;
-            if(fit)zoom=Math.Min(viewer.ActualWidth*dpi/document.Width,viewer.ActualHeight*dpi/document.Height);
+            if(fit) {
+                zoom=Math.Min(viewer.ActualWidth*dpi/document.Width,viewer.ActualHeight*dpi/document.Height);
+                double nearest=Math.Round(zoom);
+                if(nearest>=1 && Math.Abs(nearest-zoom)*Math.Max(document.Width,document.Height)<.5)zoom=nearest;
+            }
             double scale=zoom/dpi;
             surface.Unit=1/scale;
             layer.LayoutTransform=new ScaleTransform(scale,scale);
@@ -190,8 +199,10 @@ namespace HuanYi {
             var preview=background.Source as BitmapSource;
             if(preview!=null && (preview.PixelWidth!=Math.Round(document.Width*zoom) ||
                 preview.PixelHeight!=Math.Round(document.Height*zoom)))background.Source=document.Original;
-            if(background.Source==document.Original && zoom>1 && document.Width*zoom*document.Height*zoom<=1600000)previewTimer.Start();
-            RenderOptions.SetBitmapScalingMode(background,background.Source!=document.Original || Math.Abs(zoom-1)<.0001?
+            bool wholePixels=zoom>=1 && Math.Abs(zoom-Math.Round(zoom))<.000001;
+            if(background.Source==document.Original && zoom>1 && !wholePixels &&
+                document.Width*zoom*document.Height*zoom<=1600000)previewTimer.Start();
+            RenderOptions.SetBitmapScalingMode(background,background.Source!=document.Original || wholePixels?
                 BitmapScalingMode.NearestNeighbor:BitmapScalingMode.HighQuality);
             zoomLabel.Text=(zoom*100).ToString(zoom<.1?"0.#":"0",CultureInfo.InvariantCulture)+"%";
             zoomLabel.FontSize=zoomLabel.Text.Length>5?10:12;

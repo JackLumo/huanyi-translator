@@ -98,6 +98,11 @@ namespace HuanYi {
         static string Label(string script,string letters) {
             string v;
             if(frequent.Value.TryGetValue(letters,out v))return v;
+            if(script=="Latin") {
+                string phrase=InterfacePhrases.Language(letters);
+                if(phrase!=null)return phrase;
+                if(Regex.IsMatch(letters,@"\b(bericht|verzonden|instellingen|wachtwoord|vergaderzaal|vergaderruimte)\b"))return "荷兰语";
+            }
             if(script=="Latin" && Regex.IsMatch(letters,@"[ăơưđạ-ỹ]"))return "越南语";
             if(script=="Latin" && Regex.IsMatch(letters,@"\b(do not|did not|not yet|should not|cannot|won t|is not|will not|before|after|until|at \w?m|disturb|bank|charge|shares)\b"))return "英语";
             if(script=="Latin" && Regex.IsMatch(letters,@"\b(por favor no|comparta|nadie|código con|pago|envío)\b"))return "西班牙语";

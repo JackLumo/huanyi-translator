@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -27,53 +26,7 @@ namespace HuanYi {
         internal static string Title(CaptureMode mode) {
             return mode==CaptureMode.Screenshot?"截图标注":mode==CaptureMode.Ocr?"截图 OCR":"截图翻译";
         }
-        internal static string Shortcut(CaptureMode mode){return "Alt + "+Key(mode);}
-    }
-
-    internal sealed class CaptureKeys : IDisposable {
-        [DllImport("user32.dll",SetLastError=true)]
-        static extern bool RegisterHotKey(IntPtr window,int id,uint modifiers,uint key);
-        [DllImport("user32.dll")]
-        static extern bool UnregisterHotKey(IntPtr window,int id);
-        readonly HwndSource host;
-        readonly Action<CaptureMode> start;
-        readonly HashSet<CaptureMode> registered=new HashSet<CaptureMode>();
-        internal bool Available(CaptureMode mode){return registered.Contains(mode);}
-
-        internal CaptureKeys(Action<CaptureMode> callback) {
-            start=callback;
-            var args=new HwndSourceParameters("HuanYi.ScreenCommands");
-            args.ParentWindow=new IntPtr(-3);
-            args.WindowStyle=0;
-            args.Width=args.Height=0;
-            host=new HwndSource(args);
-            host.AddHook(Message);
-            Retry();
-        }
-        internal void Retry() {
-            const uint altNoRepeat=0x4001;
-            foreach(CaptureMode mode in CaptureCommand.All) {
-                if(!Available(mode) && RegisterHotKey(host.Handle,(int)mode+1,altNoRepeat,CaptureCommand.Key(mode)))
-                    registered.Add(mode);
-            }
-        }
-
-        IntPtr Message(IntPtr window,int message,IntPtr id,IntPtr data,ref bool handled) {
-            if(message==0x312) {
-                var mode=(CaptureMode)(id.ToInt32()-1);
-                if(!Available(mode))return IntPtr.Zero;
-                handled=true;
-                host.Dispatcher.BeginInvoke(DispatcherPriority.Input,new Action(()=>start(mode)));
-            }
-            return IntPtr.Zero;
-        }
-
-        public void Dispose() {
-            foreach(var mode in registered)UnregisterHotKey(host.Handle,(int)mode+1);
-            registered.Clear();
-            host.RemoveHook(Message);
-            host.Dispose();
-        }
+        internal static string Shortcut(CaptureMode mode){return CaptureShortcut.Default(mode).ToString();}
     }
 
     // Each monitor gets a translucent, non-activating input surface. There is
@@ -85,6 +38,13 @@ namespace HuanYi {
         readonly IntPtr foreground;
         Pixel start,last;
         bool pressed,ended;
+        internal bool PrivateCapture {get;private set;}
+        bool CheckPrivate() {
+            if(PrivateCapture || !pressed || mode!=CaptureMode.Screenshot ||
+                (NativeWin.GetAsyncKeyState(0x10)&0x8000)==0)return false;
+            PrivateCapture=true;
+            return true;
+        }
         DateTime deadline;
 
         internal RegionPicker(CaptureMode command,Action<Box> complete) {
@@ -116,7 +76,7 @@ namespace HuanYi {
                 Pixel p;
                 if(!NativeWin.GetCursorPos(out p)){End(Box.Empty);return;}
                 if((NativeWin.GetAsyncKeyState(1)&0x8000)==0){End(Between(start,p));return;}
-                if(p!=last)Move(p);
+                if(CheckPrivate() || p!=last)Move(p);
             }
         }
         void Drag(){
@@ -131,7 +91,7 @@ namespace HuanYi {
             Move(start);
         }
         void Move(Pixel p) {
-            last=p;
+            last=p;CheckPrivate();
             var box=Between(start,p);
             foreach(var view in views)view.DrawBox(box,p,mode);
         }
@@ -142,6 +102,7 @@ namespace HuanYi {
         }
         void End(Box area) {
             if(ended)return;
+            CheckPrivate();
             Dispose();
             complete(area);
         }
@@ -195,7 +156,7 @@ namespace HuanYi {
                 this.owner=owner;
                 bounds=screen;
                 Title=CaptureCommand.Title(command);
-                instruction=Title+(command==CaptureMode.Screenshot?"    拖动框选区域，松开后标注":"    拖动框选文字")+"    ·    Esc 或右键取消";
+                instruction=Title+(command==CaptureMode.Screenshot?"    拖动框选，按住 Shift 可先打码再复制":"    拖动框选文字")+"    ·    Esc 或右键取消";
                 WindowStyle=WindowStyle.None;
                 ResizeMode=ResizeMode.NoResize;
                 ShowActivated=false;
@@ -256,7 +217,8 @@ namespace HuanYi {
                 }else mask.Change(Rect.Empty);
                 banner.Visibility=bounds.Contains(p)?Visibility.Visible:Visibility.Hidden;
                 if(!bounds.Contains(p))return;
-                string text=CaptureCommand.Title(command)+"    "+box.Width+" × "+box.Height+"    ·    松开确认";
+                string text=CaptureCommand.Title(command)+"    "+box.Width+" × "+box.Height+
+                    (owner.PrivateCapture?"    ·    隐私截图，打码前不复制":command==CaptureMode.Screenshot?"    ·    松开复制，Shift 先打码":"    ·    松开确认");
                 if(hint.Text!=text)hint.Text=text;
                 double x=(p.X-bounds.X)*dx,y=(p.Y-bounds.Y)*dy;
                 double w=banner.DesiredSize.Width,h=banner.DesiredSize.Height;

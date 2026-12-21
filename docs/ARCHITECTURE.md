@@ -32,12 +32,18 @@ HuanYi 是 Windows x64 的 C# 桌面程序，使用 .NET Framework 4.8、WPF 和
 | `Quality.cs` | 检查译文中可能丢失的否定与禁止含义 |
 | `Popup.cs` | 浮窗、语种、原文对照、识别结果复制、位置和高亮选项 |
 | `Trial.cs` | 通知区域示例与快捷键说明 |
+| `InterfacePhrases.cs` | 常见界面短语的语种和译文、相对时间单位及带编号的会议室 |
 
 ## 截图和 OCR
 
 | 文件 | 作用 |
 | --- | --- |
-| `RegionPicker.cs` | 注册 Alt + A、Q、Z，管理多屏覆盖层与物理像素坐标 |
+| `RegionPicker.cs` | 多屏框选、物理像素坐标与 Shift 隐私截图状态 |
+| `CaptureKeys.cs` | 快捷键注册、冲突回退与本地设置文件 |
+| `ShortcutPanel.cs` | 示例窗口卡片、快捷键编辑和按键提示 |
+| `CapturePreview.cs` | 不抢焦点的右下角预览、自动复制与隐私模式入口 |
+| `CaptureLens.cs` | 按原始像素显示的悬停预览与指针定位 |
+| `Mosaic.cs` | 不透明遮盖图案、输出像素替换与 OCR 遮盖 |
 | `ScreenOcr.cs` | 限制选区大小，采集用户框选区域并做灰度、背景和对比度归一化 |
 | `LocalOcr.cs` | 管理本地识别会话、候选语种、取消和空闲释放 |
 | `OcrSession.cs` | 通过 ONNX Runtime C API 在 CPU 上运行模型 |
@@ -57,7 +63,7 @@ HuanYi 是 Windows x64 的 C# 桌面程序，使用 .NET Framework 4.8、WPF 和
 | `MarkupPreview.cs` | 仅针对放大预览的插值处理 |
 | `MarkupInput.cs` | 鼠标拖动、选择、调整、键盘命令与吸附 |
 | `MarkupText.cs` | 文字输入、移动和缩放手柄 |
-| `MarkupOcr.cs` | 编辑器内的原图 OCR、结果面板、复制全文或选中片段 |
+| `MarkupOcr.cs` | 编辑器内保留遮盖的 OCR、结果面板和文字复制 |
 | `ImageClipboard.cs` | Windows 剪贴板所有权、延迟呈现、DIB 和 PNG 编码及隐私标记 |
 | `DeferredImage.cs` | 在后台准备当前快照，避免旧任务覆盖新复制内容 |
 
@@ -76,9 +82,11 @@ HuanYi 是 Windows x64 的 C# 桌面程序，使用 .NET Framework 4.8、WPF 和
 | `tools/Launcher.cs` | 验证、解包并运行独立 EXE 的离线启动器 |
 | `tests/Tests.cs`、`RecognitionTests.cs` | 测试入口、翻译质量检查和模拟界面识别 |
 | `tests/MarkupTests.cs`、`EditorTests.cs` | 标注几何、像素、缩放、输入和编辑动作 |
+| `tests/ShortcutTests.cs` | 改键、冲突、注册重试与配置读写测试 |
+| `tests/CaptureTests.cs` | 预览、隐私模式、像素对比、文字输入与 Esc 复制测试 |
 | `tests/DeferredImageTests.cs` | 不触及真实剪贴板的复制顺序与后台准备测试 |
 | `tests/StartupTests.cs`、`PopupTests.cs` | 临时目录内的自启、状态记录与浮窗关闭行为 |
-| `docs/README.*.md`、`docs/assets/` | 多语种指南、本机图标、徽章与模拟数据界面截图 |
+| `docs/README.*.md`、`docs/assets/` | 六种语言的指南、图标、徽章、模拟界面截图及 GIF 操作演示 |
 | `docs/QUICKSTART.txt`、`phrases.example.txt` | 发行包内的快速说明与空白术语模板 |
 | `licenses/`、`LICENSE` | 第三方许可与本项目使用条件 |
 | `.github/ISSUE_TEMPLATE/bug.yml` | 仅使用模拟内容的问题模板 |

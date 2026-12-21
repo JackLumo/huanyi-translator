@@ -9,7 +9,7 @@ using Gdi=System.Drawing;
 using Imaging=System.Drawing.Imaging;
 
 namespace HuanYi {
-    internal enum MarkTool { Arrow, Rectangle, Text, Select }
+    internal enum MarkTool { Arrow, Rectangle, Text, Select, Mosaic }
 
     internal sealed class Mark {
         internal MarkTool Tool;
@@ -21,6 +21,7 @@ namespace HuanYi {
         internal bool Visible {
             get {
                 if(Tool==MarkTool.Text)return !String.IsNullOrWhiteSpace(Text);
+                if(Tool==MarkTool.Mosaic)return A.X!=B.X && A.Y!=B.Y;
                 if(Tool==MarkTool.Rectangle)return Math.Abs(B.X-A.X)>1 && Math.Abs(B.Y-A.Y)>1;
                 return (B-A).Length>=3;
             }
@@ -42,6 +43,7 @@ namespace HuanYi {
         internal bool HasUndo {get{return undo.Count!=0;}}
         internal bool HasRedo {get{return redo.Count!=0;}}
         internal int Count {get{return marks.Count;}}
+        internal bool HasMosaic {get{return marks.Exists(m=>m.Tool==MarkTool.Mosaic);}}
         internal Mark At(int i){return i<0 || i>=Count?null:marks[i];}
         internal static readonly FontFamily TextFace=new FontFamily("Microsoft YaHei UI, Segoe UI, Malgun Gothic, Yu Gothic UI");
         internal MarkupDocument(BitmapSource source) {
@@ -82,15 +84,14 @@ namespace HuanYi {
         internal Point Clamp(Point p) {
             return new Point(Math.Max(0,Math.Min(Width,p.X)),Math.Max(0,Math.Min(Height,p.Y)));
         }
-        // Give OCR the frozen pixels captured before any annotations. This
-        // avoids both another screen read and a copy through the clipboard.
+        // OCR uses the original without labels and arrows, with all masks applied.
         internal Gdi.Bitmap CopyOriginal() {
             var result=new Gdi.Bitmap(Width,Height,Imaging.PixelFormat.Format32bppRgb);
             try {
                 var data=result.LockBits(new Gdi.Rectangle(0,0,Width,Height),Imaging.ImageLockMode.WriteOnly,
                     Imaging.PixelFormat.Format32bppRgb);
                 try {
-                    BitmapSource source=Original;
+                    BitmapSource source=Mosaic.Flatten(Original,marks);
                     if(source.Format!=PixelFormats.Bgr32)
                         source=new FormatConvertedBitmap(source,PixelFormats.Bgr32,null,0);
                     source.CopyPixels(Int32Rect.Empty,data.Scan0,checked(data.Stride*Height),data.Stride);
@@ -200,7 +201,7 @@ namespace HuanYi {
                 var mark=marks[i];
                 double radius=mark.Weight/2+tolerance;
                 var box=Bounds(mark);
-                if(mark.Tool==MarkTool.Text){box.Inflate(tolerance,tolerance);if(box.Contains(p))return i;}
+                if(mark.Tool==MarkTool.Text || mark.Tool==MarkTool.Mosaic){box.Inflate(tolerance,tolerance);if(box.Contains(p))return i;}
                 else if(mark.Tool==MarkTool.Rectangle) {
                     var inside=box;box.Inflate(radius,radius);
                     inside.Inflate(-radius,-radius);
@@ -224,7 +225,7 @@ namespace HuanYi {
             if(original.Tool==MarkTool.Arrow){
                 if(handle==0)changed.A=constrain?SnapDirection(original.B,end):end;
                 else changed.B=constrain?SnapDirection(original.A,end):end;
-            }else if(original.Tool==MarkTool.Rectangle){
+            }else if(original.Tool==MarkTool.Rectangle || original.Tool==MarkTool.Mosaic){
                 changed.A=Handles(original)[(handle+2)%4];
                 changed.B=constrain?Square(changed.A,end):end;
             }else if(original.Tool==MarkTool.Text) {
@@ -275,6 +276,7 @@ namespace HuanYi {
         }
         void DrawMark(DrawingContext dc,Mark mark) {
             if(!mark.Visible)return;
+            if(mark.Tool==MarkTool.Mosaic){Mosaic.Draw(dc,mark,Width,Height);return;}
             var ink=new SolidColorBrush(mark.Color);
             double weight=mark.Weight;
             if(mark.Tool==MarkTool.Rectangle) {
@@ -305,21 +307,25 @@ namespace HuanYi {
             var area=new Rect(0,0,Width,Height);
             dc.PushClip(new RectangleGeometry(area));
             if(includeImage)dc.DrawImage(Original,area);
-            for(int i=0;i<Count;i++) {
-                if(i!=replace)DrawMark(dc,marks[i]);
-                else if(draft!=null)DrawMark(dc,draft);
+            // Paint the opaque masks last, even when later shapes overlap.
+            for(int pass=0;pass<2;pass++) {
+                for(int i=0;i<Count;i++) {
+                    var mark=i==replace?draft:marks[i];
+                    if(mark!=null && (mark.Tool==MarkTool.Mosaic)==(pass==1))DrawMark(dc,mark);
+                }
+                if(draft!=null && replace<0 && (draft.Tool==MarkTool.Mosaic)==(pass==1))DrawMark(dc,draft);
             }
-            if(draft!=null && replace<0)DrawMark(dc,draft);
             dc.Pop();
         }
         internal BitmapSource Render(Mark draft,int replace=-1) {
             if(Count==0 && (draft==null || !draft.Visible))return Original;
+            if(draft!=null || replace>=0)return Snapshot(draft,replace).Render(null);
             var visual=new DrawingVisual();
             RenderOptions.SetBitmapScalingMode(visual,BitmapScalingMode.NearestNeighbor);
             using(var dc=visual.RenderOpen())Paint(dc,draft,replace);
             var result=new RenderTargetBitmap(Width,Height,96,96,PixelFormats.Pbgra32);
             result.Render(visual);result.Freeze();
-            return result;
+            return Mosaic.Flatten(result,marks);
         }
     }
 }

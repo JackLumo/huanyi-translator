@@ -104,6 +104,8 @@ namespace HuanYi {
             if(labels.TryGetValue(normalized,out value))return value;
             if(normalized.Length>2 && (normalized.EndsWith(".") || normalized.EndsWith("。")) &&
                 labels.TryGetValue(normalized.Substring(0,normalized.Length-1),out value))return value+"。";
+            value=InterfacePhrases.Translate(normalized);
+            if(value!=null)return value;
             value=ContextLabels.MatchLabel(normalized);
             if(value!=null)return value;
             if(Regex.IsMatch(normalized,@"[\uac00-\ud7a3]") && normalized.IndexOf(' ')<0)
