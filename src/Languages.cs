@@ -130,6 +130,8 @@ namespace HuanYi {
         }
         internal static string Name(string text) {
             if(String.IsNullOrWhiteSpace(text))return Auto;
+            var name=ProperNames.Find(text);
+            if(name!=null && name.Language.Length!=0)return name.Language;
             if(Regex.IsMatch(text.Trim(),@"^[0-9]{1,5}\s*(?:h|hr|hrs|d|wk|wks|min|mins|sec|secs)$",RegexOptions.IgnoreCase))return "英语";
             try {
                 var parts=new Dictionary<string,StringBuilder>();
@@ -154,6 +156,11 @@ namespace HuanYi {
                         label=ChineseName(word);
                     }
                     if(script=="Latin" || script=="Arabic" || script=="Cyrillic" || script=="Devanagari") {
+                        var term=ProperNames.Find(word);
+                        if(term!=null && term.Language.Length!=0) {
+                            if(!labels.Contains(term.Language))labels.Add(term.Language);
+                            continue;
+                        }
                         if(script=="Latin" && order.Count>1 && word.Split(' ').All(t=>t.Length==1)){
                             if(Regex.IsMatch(text,@"\d\s*[hHdD](?![a-zA-Z])|(?<![a-zA-Z])I(?![a-zA-Z])") && !labels.Contains("英语"))labels.Add("英语");
                             continue;

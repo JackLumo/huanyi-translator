@@ -25,6 +25,7 @@ HuanYi 是 Windows x64 的 C# 桌面程序，使用 .NET Framework 4.8、WPF 和
 | `DragPreview.cs` | 缓存当前手势最近的选区或高亮掩码，过期即丢弃 |
 | `Highlight.cs` | 从选区附近像素提取高亮并调用本机 OCR，提供 Windows OCR 后备路径 |
 | `Languages.cs` | Unicode 文字系统判断、语种估计、语言名称和简繁转换 |
+| `ProperNames.cs` | 读取本机可选的专名对照表，按完整名称查找译名和语种 |
 | `MixedText.cs` | 在中文段落中定位、翻译并合并外语片段 |
 | `UiText.cs` | 常见界面短语、混排翻译和译文一致性检查 |
 | `ContextLabels.cs` | 依语境处理时间、数量、按钮及状态标签 |
@@ -83,6 +84,7 @@ HuanYi 是 Windows x64 的 C# 桌面程序，使用 .NET Framework 4.8、WPF 和
 | `tools/Launcher.cs` | 验证、解包并运行独立 EXE 的离线启动器 |
 | `tests/Tests.cs`、`RecognitionTests.cs` | 测试入口、翻译质量检查和模拟界面识别 |
 | `tests/SmallGlyphTests.cs` | 不同缩放倍率下的日文半浊点、相似笔画与韩文数字间距测试 |
+| `tests/WrappedSelectionTests.cs` | 测试换行选区的边界、相邻文字隔离、拖选方向及专名匹配 |
 | `tests/MarkupTests.cs`、`EditorTests.cs` | 标注几何、像素、缩放、输入和编辑动作 |
 | `tests/ShortcutTests.cs` | 改键、冲突、注册重试与配置读写测试 |
 | `tests/CaptureTests.cs` | 预览、隐私模式、像素对比、文字输入与 Esc 复制测试 |

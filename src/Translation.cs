@@ -83,6 +83,7 @@ namespace HuanYi {
             if(!File.Exists(Path.Combine(folder,FileName)) || new FileInfo(Path.Combine(folder,FileName)).Length!=1474785120L)
                 throw new FileNotFoundException("Missing model");
             RuntimeFiles.Prepare(folder);
+            ProperNames.Load(folder);
             NativeModel.llama_log_set(logger,IntPtr.Zero);
             NativeModel.ggml_backend_load_all_from_path(Encoding.UTF8.GetBytes(".\0"));
             NativeModel.llama_backend_init();

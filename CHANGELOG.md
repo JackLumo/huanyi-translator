@@ -1,5 +1,13 @@
 # 版本记录 · Release notes
 
+## [v1.9.2](https://github.com/JackLumo/huanyi-translator/releases/tag/v1.9.2)
+
+- 修复高亮选区从上一行末尾换到下一行开头时，字母边缘或整行笔画被裁掉的问题。支持从两个方向拖选。
+- 对相邻两行中符合自动换行特征的拉丁字母词组，将空格还原后一起翻译。保留句末标点、数字和段落分隔。
+- 支持可选的本机专名对照表。完整名称可以指定中文译法和语种，发布包不包含个人对照表。
+
+This update restores strokes at the edges of a wrapped selection. It joins Latin words split at opposite margins and supports an optional local list of exact translations for proper names.
+
 ## [v1.9.1](https://github.com/JackLumo/huanyi-translator/releases/tag/v1.9.1)
 
 - 改善小字号日文识别。用原图中的笔画区分「ペ」与「ベ」等相似字符，对置信度较低的短假名词再次识别。

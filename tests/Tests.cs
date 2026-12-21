@@ -24,6 +24,7 @@ namespace HuanYi {
             ShortcutTests.Run(Check);
             CaptureTests.Run(Check);
             SmallGlyphTests.Run(Check);
+            WrappedSelectionTests.Core(Check);
             PopupTests.Run(Check);
             DeferredImageTests.Run(Check);
             Check(Pick.Prepare("",false)==null,"empty");
@@ -203,6 +204,7 @@ namespace HuanYi {
             using(var img=Render("Hello World","Segoe UI",19,true))
                 Check(ScreenOcr.Read(img,()=>false)=="Hello World","dark mode");
             RecognitionTests.Run(Check);
+            WrappedSelectionTests.Runtime(Check);
         }
         [STAThread] static int Main(string[] args) {
             Console.OutputEncoding=Encoding.UTF8;

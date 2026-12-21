@@ -66,6 +66,7 @@ src/Mosaic.cs
 src/OcrLayout.cs
 src/OcrSession.cs
 src/Popup.cs
+src/ProperNames.cs
 src/Quality.cs
 src/RegionPicker.cs
 src/Resources/App.ico
@@ -95,6 +96,7 @@ tests/ShortcutTests.cs
 tests/SmallGlyphTests.cs
 tests/StartupTests.cs
 tests/Tests.cs
+tests/WrappedSelectionTests.cs
 tools/Build.ps1
 tools/ImportAutomation.cs
 tools/Launcher.cs

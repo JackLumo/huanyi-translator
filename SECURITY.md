@@ -19,11 +19,12 @@
 | 位置 | 内容 |
 | --- | --- |
 | `离线组件/常用短语.txt` | 用户自行维护的可选术语，明文 UTF-8 |
+| `离线组件/专名对照.tsv` | 可选的本机专名表，明文 UTF-8。最多读取 20,000 行，文件上限 2 MiB。请勿随程序一起发布 |
 | `离线组件/位置与选项.ini` | 高亮识别选项和浮窗位置 |
 | `离线组件/快捷键.ini` | 三个截图命令的本地快捷键，仅在自定义后生成 |
 | `离线组件/运行状态.ini` | 最近两次运行各一行 UTC 时间和状态，不含选区、路径或异常详情。上次停留在 `Running` 只表示没有记下正常退出，无法证明崩溃 |
 | Windows 当前用户的启动文件夹 | 用户勾选「登录时自动启动」后创建的 `划词翻译.lnk`。取消勾选即可移除本版本的快捷方式 |
-| `%LOCALAPPDATA%\HuanYi\1.9.1` | 使用独立 EXE 时生成的应用目录，含相同的离线组件和设置 |
+| `%LOCALAPPDATA%\HuanYi\1.9.2` | 使用独立 EXE 时生成的应用目录，含相同的离线组件和设置 |
 
 不要把个人安装目录打包上传。应用正常运行不需要管理员权限。升级或卸载前请关闭自启并退出，按需备份自己的术语。可以在退出后删除运行状态文件。
 
@@ -38,3 +39,5 @@
 For security or privacy issues, contact [@YingYingUu](https://t.me/YingYingUu) privately. Include the affected version, Windows version, impact and a minimal reproduction with invented data. Keep sensitive material out of public issues. Never send real selections, screenshots, credentials, profiles, dumps or personal paths.
 
 Selection uses accessibility providers and optional local processing of highlighted pixels. Recognition and translation run locally. Pause the app before handling sensitive content. **A standard Alt + A capture copies the original immediately.** For private capture, hold Shift while dragging and check for 隐私截图 before releasing. The preview hides the image. Cover every sensitive area with 马赛克 before exporting. The check for a mask cannot determine whether all sensitive data is covered. Export overwrites covered pixels with an opaque pattern, and editor OCR excludes those areas. The original stays in memory for undo. Editing cannot recall earlier clipboard copies. Only custom shortcut combinations are saved, without a keystroke history. Other apps may read clipboard data even though HuanYi requests exclusion from history and sync. PNGs you save and personal glossary entries remain on disk. The optional sign-in shortcut belongs to the current user. The local status file holds at most two UTC timestamps and status codes. Downloads are unsigned. Check release hashes and use a trusted, private installation directory.
+
+Keep your optional local terminology files (`常用短语.txt` and `专名对照.tsv`) out of public archives. These are plain-text files on the computer.

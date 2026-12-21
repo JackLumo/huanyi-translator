@@ -100,6 +100,8 @@ namespace HuanYi {
         static readonly Regex koreanTime=new Regex(@"^(?<n>[0-9]{1,5})\s*(?<unit>초|분|시간|일|주|개월|년)\s*전(?:에?\s*활동(?:함|했습니다)?)?[.!]?$");
         internal static string Lookup(string text) {
             string normalized=Regex.Replace(text,@"\s+"," ").Trim();
+            var name=ProperNames.Find(normalized);
+            if(name!=null)return name.Chinese;
             string value;
             if(labels.TryGetValue(normalized,out value))return value;
             if(normalized.Length>2 && (normalized.EndsWith(".") || normalized.EndsWith("。")) &&

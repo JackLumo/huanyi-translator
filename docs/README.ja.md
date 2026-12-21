@@ -5,13 +5,13 @@
 <p align="center">Windows で選択したテキストを簡体字中国語に翻訳。画面上の文字認識やスクリーンショットへの書き込みも、すべて PC 内で行います。</p>
 <p align="center"><strong>データはこの PC 内だけで処理されます。文字の選択、画面の取り込み、OCR、翻訳はオフラインで動作し、HuanYi が原文・画像・訳文をアップロードすることはありません。</strong></p>
 <p align="center">
-  <img src="assets/version.svg" alt="v1.9.1">
+  <img src="assets/version.svg" alt="v1.9.2">
   <img src="assets/platform.svg" alt="Windows x64">
   <img src="assets/license.svg" alt="Source available · MIT + Commons Clause 1.0">
 </p>
 <p align="center"><a href="../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
-**[単体版 EXE](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-win-x64.exe)** ・ [一式 ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-win-x64.zip) ・ [ソース ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/HuanYi-1.9.1-source.zip) ・ [SHA-256](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.1/SHA256SUMS.txt) ・ [リリースノート](../CHANGELOG.md)
+**[単体版 EXE](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.2/HuanYi-1.9.2-win-x64.exe)** ・ [一式 ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.2/HuanYi-1.9.2-win-x64.zip) ・ [ソース ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.2/HuanYi-1.9.2-source.zip) ・ [SHA-256](https://github.com/JackLumo/huanyi-translator/releases/download/v1.9.2/SHA256SUMS.txt) ・ [リリースノート](../CHANGELOG.md)
 
 ブラウザーやチャット、文書で文字を選択してマウスのボタンを離すと、検出した言語と中国語訳が小さなウィンドウに表示されます。画像やスキャン文書の場合は画面上で範囲を指定します。認識と翻訳には PC の CPU を使います。アカウントもクラウド API も不要です。
 
@@ -106,8 +106,8 @@
 
 Windows 10 バージョン 1809 以降または Windows 11 の x64 環境で、.NET Framework 4.8 と互換性のある [Visual C++ x64 ランタイム](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist)が必要です。モデルの容量は約 1.47 GB です。ダウンロードと展開に合わせて 4 GB 以上の空き容量を推奨します。
 
-1. [リリース一覧](https://github.com/JackLumo/huanyi-translator/releases)からどちらか一方を選びます。**実行ファイルにはデジタル署名がありません。** PowerShell で `Get-FileHash .\HuanYi-1.9.1-win-x64.exe -Algorithm SHA256` を実行し、SHA256SUMS.txt の値と照合してください。ZIP の場合はファイル名を変更します。
-2. 単体版 EXE は初回起動時に `%LOCALAPPDATA%\HuanYi\1.9.1` に展開されます。ZIP 版は書き込み可能な新しいフォルダーにすべて展開し、`离线组件` と同じ階層の `HuanYi.exe` を起動します。
+1. [リリース一覧](https://github.com/JackLumo/huanyi-translator/releases)からどちらか一方を選びます。**実行ファイルにはデジタル署名がありません。** PowerShell で `Get-FileHash .\HuanYi-1.9.2-win-x64.exe -Algorithm SHA256` を実行し、SHA256SUMS.txt の値と照合してください。ZIP の場合はファイル名を変更します。
+2. 単体版 EXE は初回起動時に `%LOCALAPPDATA%\HuanYi\1.9.2` に展開されます。ZIP 版は書き込み可能な新しいフォルダーにすべて展開し、`离线组件` と同じ階層の `HuanYi.exe` を起動します。
 3. 読み込みが終わったら、通知領域の「译」をクリックして例文を試せます。右クリックで一時停止、再開、画面の切り取り、終了ができます。訳文ウィンドウはタイトル部分をドラッグすると位置が固定され、ピンをクリックすると再びポインターに追従します。
 4. 通知領域の「译」を右クリックし、「登录时自动启动」にチェックを入れると、現在の Windows アカウントでサインインしたときに自動で起動します。浮動ウィンドウや編集画面を閉じても常駐します。「退出」を選ぶと、次に手動で開くか再度サインインするまで終了します。
 
@@ -117,7 +117,7 @@ Windows 10 バージョン 1809 以降または Windows 11 の x64 環境で、.
 
 自動起動を有効にしている場合は、移動、更新、削除の前にチェックを外してください。更新後は新しいバージョンで再度有効にできます。
 
-通知領域からアプリを終了し、新しいバージョンは別のフォルダーに展開します。設定を引き継ぐ場合は、以前の `离线组件` にある `常用短语.txt`、`快捷键.ini` と `位置与选项.ini` だけをコピーします。削除するときは必要なデータをバックアップし、該当バージョンのフォルダー、ダウンロードファイル、単体版の展開先を削除します。別途保存した PNG は残ります。
+通知領域からアプリを終了し、新しいバージョンは別のフォルダーに展開します。設定を引き継ぐ場合は、以前の `离线组件` にある `常用短语.txt`、`专名对照.tsv`、`快捷键.ini` と `位置与选项.ini` だけをコピーします。削除するときは必要なデータをバックアップし、該当バージョンのフォルダー、ダウンロードファイル、単体版の展開先を削除します。別途保存した PNG は残ります。
 
 ## よくある質問
 
@@ -136,6 +136,10 @@ Chrome、AdsPower、Ego などでは、ページや部品によって選択範�
 **用語を登録できますか？**
 
 終了後に[記入例](phrases.example.txt)を参考に `离线组件\常用短语.txt` を UTF-8 で保存し、再起動します。画面表示の定型句には独自の規則があり、文脈によって登録した訳語が使われない場合もあります。
+
+**地名や固有名詞の訳語を固定できますか？**
+
+アプリを終了し、`离线组件` フォルダーに UTF-8 の `专名对照.tsv` を作成します。1 行ごとに原語、中国語訳、言語名（省略可）をタブで区切って入力します。たとえば `North Station`、`北站`、`英语` を 3 列に分けます。再起動後は途中で改行された名前でも全体が一致すれば登録した訳語が使われます。部分一致には適用されません。リストはこのパソコン内にのみ保存されます。
 
 ## ソースからのビルド
 
