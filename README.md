@@ -1,0 +1,109 @@
+<p align="center">
+  <img src="docs/assets/icon.png" alt="HuanYi" width="84" height="84">
+</p>
+<h1 align="center">划词翻译 · HuanYi</h1>
+<p align="center">Windows 离线划词翻译、截图 OCR 与截图标注。选中文字，松开鼠标即可查看简体中文。</p>
+<p align="center">
+  <img src="docs/assets/version.svg" alt="v1.8.0">
+  <img src="docs/assets/platform.svg" alt="Windows x64">
+  <img src="docs/assets/license.svg" alt="Source available · MIT + Commons Clause 1.0">
+</p>
+<p align="center"><a href="README.md">简体中文</a> · <a href="docs/README.en.md">English</a> · <a href="docs/README.ar.md">العربية</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.pt-BR.md">Português (Brasil)</a></p>
+
+**[下载独立 EXE](https://github.com/JackLumo/huanyi-translator/releases/download/v1.8.0/HuanYi-1.8.0-win-x64.exe)**　·　[完整 ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.8.0/HuanYi-1.8.0-win-x64.zip)　·　[源码 ZIP](https://github.com/JackLumo/huanyi-translator/releases/download/v1.8.0/HuanYi-1.8.0-source.zip)　·　[SHA-256 校验](https://github.com/JackLumo/huanyi-translator/releases/download/v1.8.0/SHA256SUMS.txt)　·　[版本说明](CHANGELOG.md)
+
+在浏览器、聊天软件和文档中拖选文字，HuanYi 会在本机识别语种并显示中文。浮窗可以拖动、固定，也可以展开原文核对。遇到图片、扫描件或无法直接选择的网页文字，可以框选屏幕区域。
+
+<p align="center">
+  <img src="docs/assets/selection.png" width="47%" alt="中英韩混排，浮窗保留中文并列出短词对照">
+  <img src="docs/assets/ocr.png" width="47%" alt="截图 OCR 原文，可复制或翻译">
+</p>
+<p align="center">
+  <img src="docs/assets/annotation.png" width="94%" alt="截图标注中的箭头、矩形和文字">
+</p>
+
+以上界面使用虚构示例。程序界面和翻译目标均为简体中文，页面顶部可切换说明文档的语言。
+
+## 四种用法
+
+| 操作 | 会发生什么 | 剪贴板 |
+| --- | --- | --- |
+| 拖选文字后松手，或双击一个单词 | 在鼠标旁或固定位置显示译文。中文里夹少量外语时，尽量保留中文、编号和网址，并标出译文 | 不自动写入 |
+| **Alt + A** | 框选后可画箭头、矩形、正方形和输入文字，也可保存 PNG | 先复制原图，每次标注后自动更新 |
+| **Alt + Q** | 框选识别文字，核对后可点「复制文字」或「翻译为中文」 | 仅点复制时写入文字 |
+| **Alt + Z** | 框选后自动识别并翻译，展开原文可核对识别结果 | 不自动写入 |
+
+例如选中「订单状态为 Pending，更新于 1시간 전」，浮窗会保留中文，列出「Pending → 待处理」和「1시간 전 → 1 小时前」。
+
+### 编辑截图
+
+- **箭头与矩形**　选工具后拖动鼠标。按住 Shift 可以画正方形，或把箭头对齐到水平、垂直或 45°。拖动箭头两端可以改方向和长度。
+- **添加文字**　点「文字」后在图片上单击。输入时拖动左上角绿柄可移动文字，拖右下角可改大小。Enter 确认，Shift + Enter 换行。
+- **修改标注**　直接拖动文字，拉四角或点工具栏的 + / − 调整字号，双击重新编辑。方向键微调，Delete 删除，Ctrl + Z 撤销，Ctrl + Y 重做。
+- **识别并复制文字**　点右上角「识别文字」或按 Ctrl + Shift + O，直接识别原图，避开后加的标注。点「复制文字」复制全部，拖选一段可只复制选中部分。点「完成」会保留复制的文字。点「复制图片」或继续修改标注会重新复制图片。
+- **原尺寸查看与保存**　预览默认等比铺满编辑区。滚轮缩放，按住空格拖动图片。点左下角百分比或按 Ctrl + 1 查看原始像素，Ctrl + 0 适应窗口。Ctrl + S 保存原尺寸 PNG，切到目标窗口按 Ctrl + V 粘贴。
+
+<details>
+<summary>查看截图窗口内的 OCR 和复制按钮</summary>
+
+<img src="docs/assets/editor-ocr.png" width="864" alt="长条截图等比放大，下方显示原图文字和复制按钮">
+
+</details>
+
+> Alt + A 松手时就会复制未标注的原图。请勿用它截取需要先打码的内容。程序请求 Windows 排除剪贴板历史和跨设备同步，其他本机软件仍可能读取内容。详情见[安全与隐私说明](SECURITY.md)。
+
+## 下载与安装
+
+适用于 Windows 10 1809 及以上或 Windows 11 的 x64 环境。需要 .NET Framework 4.8 和兼容的 Microsoft Visual C++ x64 运行库。翻译使用 CPU，无需独立显卡、账号或云端 API。程序包包含约 1.47 GB 的模型，建议为下载和解压合计预留至少 4 GB 磁盘空间。
+
+1. 从 [Releases](https://github.com/JackLumo/huanyi-translator/releases) 选择独立 EXE 或完整 ZIP。**文件未数字签名**，请比对 SHA256SUMS.txt 中同名文件的值。可用 PowerShell 执行 `Get-FileHash .\HuanYi-1.8.0-win-x64.exe -Algorithm SHA256`。
+2. **独立 EXE** 直接运行，首次解压至 `%LOCALAPPDATA%\HuanYi\1.8.0`。**完整 ZIP** 先解压到新的可写目录，再运行 `HuanYi.exe`。不要单独移动目录内的小程序。
+3. 等待本机组件校验与模型加载。单击任务栏通知区域的「译」试译，右击可暂停、恢复、重新跟随鼠标或退出。拖动浮窗标题栏可固定位置，单击图钉可恢复跟随。
+4. 右击「译」，勾选「登录时自动启动」即可在当前 Windows 账号登录时进入托盘。关闭浮窗或截图窗口不会退出程序。选择「退出」后，需手动打开或等下次登录。
+
+<p align="center"><img src="docs/assets/trial.png" width="435" alt="托盘示例窗口与三个快捷键"></p>
+
+## 升级与卸载
+
+如果已启用登录自启，移动目录、升级或卸载前先取消勾选，换到新版后再开启。
+
+- **升级**　先退出旧版本，新版本使用独立目录。可按需迁移 `离线组件` 里的 `常用短语.txt` 和 `位置与选项.ini`，不要混用不同版本的模型和 DLL。
+- **卸载**　从托盘退出，备份自己的短语后，删除对应版本的应用目录和下载文件。独立版还需删除对应的版本缓存目录。手动保存的 PNG 文件由你自行保管。
+
+## 常见问题
+
+**为什么浏览器里有些文字没有反应？**
+
+Chrome、AdsPower、Ego 及其他软件能否直接取词取决于当前控件是否提供选区。右击托盘图标可开启本机高亮识别。若网页使用画布、限制选区、浮层已消失或窗口受保护，可能无法读取。对仍然可见的文字，可用 Alt + Z。
+
+**截图或译文不准确怎么办？**
+
+放大原图、减少背景干扰，尽量框选完整的一行。短词、特殊字体、语种混排和数字可能出错。单次翻译上限为 4,000 个 UTF-16 代码单元。遇到金额、否定、截止时间请务必对照原文。只含汉字的日语短词可能被当作中文。
+
+**快捷键被占用，或提示缺少组件？**
+
+先从托盘菜单启动相应功能。释放冲突的快捷键后重新打开菜单，程序会再试一次。若程序已暂停，请先恢复。组件缺失时解压完整包到新目录，必要时从[微软官网](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)安装 x64 运行库。
+
+**可以加自己的术语吗？**
+
+退出程序后按[短语示例](docs/phrases.example.txt)编辑本机 UTF-8 文件 `离线组件\常用短语.txt`，再启动。内置界面短语有独立的匹配规则。自定义术语仅帮助模型理解语境，不能保证每次采用。
+
+## 源码与构建
+
+在 Windows x64 的 PowerShell 中，进入项目根目录运行 `.\tools\Build.ps1 -Test`。该命令不需要网络。模型和原生组件独立校验，不存入 Git。完整功能测试和打包步骤见[构建指南](docs/BUILD.md)。
+
+| 目录 | 内容 |
+| --- | --- |
+| [src](src/) | C#、WPF、Windows 取词、截图标注与本机翻译 |
+| [tests](tests/) | 模拟文字、图片及回归测试 |
+| [tools](tools/) | 编译、组件获取、打包和离线启动器 |
+| [docs](docs/) | 多语言使用说明、[逐文件说明](docs/ARCHITECTURE.md)和[组件清单](docs/DEPENDENCIES.md) |
+| [licenses](licenses/) | 第三方许可证和归属声明 |
+
+## 联系与反馈
+
+普通问题请使用 [GitHub Issues](https://github.com/JackLumo/huanyi-translator/issues)，仅提供模拟复现内容。安全与隐私问题请按 [SECURITY.md](SECURITY.md) 私下联系 Telegram [@YingYingUu](https://t.me/YingYingUu)。
+
+## 许可证与商业授权
+
+项目自有代码采用 [MIT + Commons Clause 1.0](LICENSE)，属于**源码可见项目**。允许企业内部使用，禁止未经授权转卖。若收费产品或服务的价值全部或主要来自本软件功能，也受销售限制。第三方组件保留各自的许可证。商业授权请联系 Telegram [@YingYingUu](https://t.me/YingYingUu)。

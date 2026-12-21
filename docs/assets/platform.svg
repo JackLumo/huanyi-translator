@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="22" viewBox="0 0 114 22" role="img" aria-label="Windows · x64">
+  <title>Windows · x64</title>
+  <clipPath id="mask"><rect width="114" height="22" rx="5"/></clipPath>
+  <g clip-path="url(#mask)">
+    <rect width="72" height="22" fill="#334759"/>
+    <rect x="72" width="42" height="22" fill="#24669f"/>
+  </g>
+  <g text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11.5" fill="#fff">
+    <text x="36" y="15">Windows</text>
+    <text x="93" y="15">x64</text>
+  </g>
+</svg>

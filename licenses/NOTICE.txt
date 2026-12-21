@@ -1,0 +1,26 @@
+HuanYi 1.8.0 — third-party notices
+
+The Commons Clause for HuanYi does not apply to the independent third-party
+components below. No endorsement by their authors is implied. Keep each
+applicable license, attribution and notice when redistributing those components.
+
+• Hy-MT2-1.8B-GGUF, Tencent. Original Q6_K weights. See Hy-MT2.txt.
+• llama.cpp and ggml, Georgi Gerganov and contributors. See llama.cpp.txt.
+• LLVM OpenMP. See LLVM-OpenMP.txt.
+• ONNX Runtime 1.32.0, Microsoft Corporation. The Windows x64 CPU library
+  onnxruntime.dll is distributed unchanged under the name HuanYiOnnx.dll.
+  See onnxruntime.txt and onnxruntime-NOTICES.txt.
+• PaddleOCR, PaddlePaddle authors. Original PP-OCRv6 small detection and
+  medium recognition models, plus PP-OCRv5 mobile recognition models for
+  Korean, Cyrillic, Thai and Arabic. See Apache-2.0.txt. HuanYi extracts the
+  character lists from their published YAML files into UTF-8 label files.
+• PP-OCRv5-mobile-rec-vi-synth-RK3588 by dekthedev. The Vietnamese ONNX model
+  and vi_dict.txt are distributed unchanged with local names. See Apache-2.0.txt.
+• langdetect 1.0.9. HuanYi converts character profiles into a compact,
+  quantized frequency index for 20 languages. See langdetect.txt,
+  langdetect-NOTICE.txt and Apache-2.0.txt.
+
+Microsoft Windows, .NET Framework and the Microsoft Visual C++ runtime are
+external prerequisites. Product names belong to their respective owners.
+Source revisions and artifact hashes are listed in the source package in
+docs/DEPENDENCIES.md, tools/ocr-models.json and src/Resources/runtime.sha256.

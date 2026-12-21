@@ -1,0 +1,43 @@
+name: 反馈问题 / Bug report
+description: 使用模拟数据复现识别、翻译或启动问题。Use fictional examples only.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿提交真实选区、私人截图、账号、密钥、浏览器配置或完整文件路径。
+        Please exclude personal data. For security issues use [private contact](https://t.me/YingYingUu).
+  - type: input
+    id: environment
+    attributes:
+      label: 程序与系统版本 / App and Windows versions
+      placeholder: HuanYi 1.8.0, Windows 11 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 涉及的功能 / Feature
+      options:
+        - 划词 / Selection
+        - 截图标注 / Screenshot annotation
+        - 截图识别 / Region OCR
+        - 截图翻译 / Region translation
+        - 语言与译文 / Translation
+        - 启动或界面 / Startup or UI
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 只用虚构文字，可附软件类型、字号与缩放。Use invented text and include app type, text size and display scaling if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果 / Expected and actual results
+    validations:
+      required: true
